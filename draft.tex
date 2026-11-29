@@ -77,7 +77,7 @@ natbib
 \maketitle
 
 \section{Introduction}
-We consider expletive \textit{there} contexs (hereafter TCs) such as (\ref{ex:tc}).\footnote{This essay is part of an ongoing senior thesis, the latest version available at \url{https://github.com/vellomaki/senior-thesis}. My immense thanks to Jess H.K. Law for advising and steering me in this process.} Since \citet{milsarkExistentialSentencesEnglish1974}, there has been substantial development in their exploration (see \cite{mcnallyExistential2011} for a some 120 citation bibliography).
+We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:tc}).\footnote{This essay is part of an ongoing senior thesis, the latest version available at \url{https://github.com/vellomaki/senior-thesis}. My immense thanks to Jess H.K. Law for advising and steering me in this process.} Since \citet{milsarkExistentialSentencesEnglish1974}, there has been substantial development in their exploration (see \cite{mcnallyExistential2011} for a some 120 citation bibliography).
 
 \begin{exe}
 	\ex {There will be a duck roasted on Arbor Day.\\
@@ -106,18 +106,16 @@ This anti-indefiniteness is particularly striking against the well-known (anti-)
 		\null\hfill(\cite[ch.~1, ex.~12b]{milsarkExistentialSentencesEnglish1974})}\label{ex:de}
 \end{exe}
 
-I claim that TRCs' anti-indefiniteness is simply a product of conflicting novelty requirements between the head determiner and the TC. Meanwhile, definites and universals do not have novelty conditions and thus do not conflict.
+My central claim is as (\ref{claim:central}). Meanwhile, definites and universals do not have novelty conditions and thus do not conflict.
 
-Finally, and important to the analysis, I consider (what I believe to be) novel evidence with regards to the extent of novelty and familiarity: First, (\ref{ex:det-projection}) is unacceptable when the cat in question would be completely novel. This will motivate particular definitions for familiarity and novelty of definites and TCs respectively. Specifically, I claim TCs exhibit index-novelty\footnote{I understand the literature to typically consider ``(discourse) referent'' to mean ``variable'' or ``index'' (such that the \(x\) of \(\exists x \phi\) is a ``referent''). I find this terminology strange and inviting confusion so avoid it in preference for ``variable'' and ``index.'' Likewise, I unambiguously say that that entity involved with a ``referent'' is the ``referred entity'' and similar periphrastics, or sometimes just ``entity.''} in the sense of \citet{heimSemanticsDefiniteIndefinite1982} while definites' familiarity considers (merely) actual entities (coupled with a uniqueness check).
+\begin{exe}
+    \ex {\textbf{Central Claim:} TRCs' anti-indefiniteness is a product of conflicting novelty requirements between the head determiner and the TC.}\label{claim:central}
+\end{exe}
+
+Finally, and important to the analysis, I consider (what I believe to be) novel evidence with regards to the extent of novelty and familiarity: (\ref{ex:det-projection}) is unacceptable when the cat in question would be completely novel. This will motivate particular definitions for familiarity and novelty of definites and TCs respectively. Specifically, I claim TCs exhibit index-novelty\footnote{I understand the literature to typically consider ``(discourse) referent'' to mean ``variable'' or ``index'' (such that the \(x\) of \(\exists x \phi\) is a ``referent''). I find this terminology strange and inviting confusion so avoid it in preference for ``variable'' and ``index.'' Likewise, I unambiguously say that that entity involved with a ``referent'' is the ``referred entity'' and similar periphrastics, or sometimes just ``entity.''} in the sense of \citet{heimSemanticsDefiniteIndefinite1982} while definites' familiarity considers (merely) actual entities (coupled with a uniqueness check).
 
 \begin{exe}
 	\ex[\#] {The cat there is here has a hat.}\label{ex:det-projection}
-\end{exe}
-
-Second, (\ref{ex:definite-tc}) can be made acceptable without resorting to a so-call `list' existential typically used to license definites in TCs. This will require bringing attention to the role of the coda. I claim that TCs' index-novelty is constrained by the coda, the importance of which is highlighted by \citet{zucchiIngredientsDefinitenessDefiniteness1995}.
-
-\begin{exe}
-	\ex[\ok] {There is the cat there was here (now) in the office.}\label{ex:definite-tc}
 \end{exe}
 
 
@@ -125,14 +123,13 @@ Second, (\ref{ex:definite-tc}) can be made acceptable without resorting to a so-
 I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL). Since I wish to establish how the formalism works in each case, I will preface with its introduction; waffling about its details can be found in \S\ref{sec:wafflings}. This said, much of the argument can be made without reference to formalism.
 
 \subsection{Preliminaries}
-\citet{mcnallySemanticsEnglishExistential1997} presents a dynamic semantics of TCs whereby discourse referent/variable introduction is closer to a presupposition. She analyzes the core assertion of TCs to be that a property \(be_{exist}\) of the postcopular DP (i.e. \textit{cat} in the running examples) is that it has a nonempty extension. Of course, this is the case if and only if there exists a referent \(y\) such that \(y\) is in said extension. Then, she argues, novelty is provided by \textit{there} in the form \(y \not\in D(c)\) where \(D(c)\) is the domain of entities in the context. Finally, if I am reading her analysis of the coda correctly, the domain of discourse \(D(c)\) has been sufficiently updated by the coda to align with how we have considered index-novelty to be constrained above.
+\citet{mcnallySemanticsEnglishExistential1997} presents a dynamic semantics of TCs whereby discourse referent/variable introduction is closer to a presupposition. She analyzes the core assertion of TCs to be that a property \(be_{exist}\) of the postcopular DP (i.e. \textit{cat} in the running examples) is that it has a nonempty extension. Of course, this is the case if and only if there exists a referent \(y\) such that \(y\) is in said extension. Then, she argues, novelty is provided by \textit{there} in the form \(y \not\in D(c)\) where \(D(c)\) is the domain of entities in the context.
 
 While I do not at this time wish to adopt McNally's entire analysis, I will run with a few points:
 \begin{enumerate}[label=(\roman*)]
 	\item TCs introduce an index to the contextual domain of discourse \(D(c)\)
-	\item TCs minimally entail \(\exists x \in D(c) \cup \{x\} [X(x) \land P(x)]\) where \(X\) is the interpretation of the coda (e.g. \textit{in the garden}) and \(P\) is the interpretation of the postcopular sortal (e.g. \textit{cat}).
-	\item A TC updates the contextual domain of discourse \(D(c)\) so as to familiarize all \(X\) in \(D(c)\) by the time the process reaches novelty/\textit{there}.
-	\item Novelty is understood as the condition \(x \not\in D(c)\) (equivalently \(x \not\in D(c') \cap X\) in the presence of a coda, where \(c'\) is the context before interpreting the TC).
+	\item TCs minimally entail \(\exists x \in D(c) \cup \{x\} [X(x) \land P(x)]\) where \(X\) is the interpretation of the coda (e.g. \textit{in the garden}) and \(P\) is the interpretation of the nominal restriction (e.g. \textit{cat}).
+	\item Novelty is understood as the condition \(x \not\in D(c)\).
 \end{enumerate}
 
 To my knowledge, the syntactic-semantic analysis of relative clauses is a bit of an open problem with regards to whether or not the head noun should reconstruct into the RC (see, e.g., \cite{bhattRaisingAnalysisRelative2002, cinqueSyntaxRelativeClauses2020} for discussion). For simplicity and concreteness, I will assume reconstruction, though the semantics should be workable for a variety of non-reconstructive analyses.
@@ -143,22 +140,23 @@ I largely follow the dynamic predicate logic (DPL) of \citet{groenendijkDynamicP
 
 Let us define images and pre-images as usual: given a (possibly partial) function \(f : X \to Y\) (treating \(f\) as the underlying relation \(xfy\) on \(X\) and \(Y\) here), the \textit{image} of a set \(A \subseteq X\) under \(f\) is
 \[f(A) \coloneqq \{y | \exists x \in X . xfy\},\]
-meanwhile, the \textit{pre-image} of \(B \subseteq Y\) by \(f\) is
+meanwhile, the \textit{pre-image}\footnote{Note that \(f^{-1}\) is not formally the inverse as pre-images can be defined for any function whereas the inverse is only well-defined for bijective (i.e. one-to-one) functions.} of \(B \subseteq Y\) by \(f\) is
 \[f^{-1}(B) \coloneqq \{x | \exists y \in B . xfy\}.\]
 The \textit{range} of \(f\) is \(f(X)\) and the \textit{domain} of \(f\) is \(\dom(f) \coloneqq f^{-1}(Y)\)
 
 Finally, I define the novelty \(\nu x\) and familiarity \(! x\) predicate-tests:
 
+% TODO: presuppositions... lead to undefinedness
 \begin{exe}
-	\ex {\(\alpha\llbracket\nu x\rrbracket\beta \coloneqq (\forall y . y \in \dom \alpha \to \alpha(y) = \beta(y)) \land x \not\in \dom \alpha\) \\
+	\ex {\(\alpha\llbracket\nu x\rrbracket\beta = 1 \operatorname{iff} (\forall y . y \in \dom \alpha \to \alpha(y) = \beta(y)) \land x \not\in \dom \alpha\) \\
 		(\(\alpha\) does not assign a value to \(x\))}
-	\ex {\(\alpha\llbracket! x\rrbracket\beta \coloneqq \alpha = \beta \land \beta(x) \in \alpha(\Sigma \setminus \{x\})\)\\
+	\ex {\(\alpha\llbracket! x\rrbracket\beta = 1 \operatorname{iff} \alpha = \beta \land \beta(x) \in \alpha(\Sigma \setminus \{x\})\)\\
 		(the entity \(\beta(x)\) is referred to by some other variable \(y \neq x\))}
 \end{exe}
 
 
 \section{TCs, Novelty, and Anti-Definiteness}\label{sec:tc-novelty}
-To briefly recount, TCs are anti-definite in the sense that they exclude many definite and universal determiners while permiting many indefinite determiners. While accounts of these facts are about as wide-spread as theories of syntax-semantics, I will adopt some key points from \citet{mcnallySemanticsEnglishExistential1997}\footnote{This is a slightly updated version of her \citeyear{mcnallyInterpretationEnglishExistential1992} dissertation (\cite{mcnallyInterpretationEnglishExistential1992}).}, especially her consideration of TC-novelty and variable introduction.
+To briefly recount, TCs are anti-definite in the sense that they exclude many definite and universal determiners while permitting many indefinite determiners. While accounts of these facts are about as wide-spread as theories of syntax-semantics, I will adopt some key points from \citet{mcnallySemanticsEnglishExistential1997}\footnote{This is a slightly updated version of her \citeyear{mcnallyInterpretationEnglishExistential1992} dissertation (\cite{mcnallyInterpretationEnglishExistential1992}).}, especially her consideration of TC-novelty and variable introduction.
 
 \begin{exe}
 	\ex {There is a/some/*the/*that/*every cat at the door.}
@@ -184,11 +182,11 @@ I will actually follow the traditional interpretation of indefinites in DPL as \
 \begin{figure}[ht]
 	\centering
 	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node (input-u) at (0,0) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		\node (input-u-abs) at (1,0) {\(\lightning\)};
-		\draw[->] (input-u) --  (input-u-abs);
+		\node (input-u) at (0,-1.5) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
+		%\node (input-u-abs) at (1,0) {\(\lightning\)};
+		%\draw[->] (input-u) --  (input-u-abs);
 
-		\node (input) at (0,-1.5) {\(g\)};
+		\node (input) at (0,-2.5) {\(g\)};
 		\node (input-label) at (0,-4) {Input \(g \in \mathcal{G}\)};
 
 		\node (input-novel) at (1,-1) {\(g\)};
@@ -198,6 +196,10 @@ I will actually follow the traditional interpretation of indefinites in DPL as \
 		\draw[->] (input) -- (X);
 		\draw[->] (input) -- (Y);
 		\node (novel) at (1,-4) {\(\exists u\)};
+
+        \draw[->] (input-u) -- (input-novel);
+        \draw[->] (input-u) -- (X);
+        \draw[->] (input-u) -- (Y);
 
 		\node (input-exist) at (2,0) {\(g\)};
 		\node (EX) at (2,-1) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
