@@ -1,6 +1,10 @@
 \documentclass[11pt]{article}
-
 \usepackage{silence}
+
+\WarningFilter{latex}{Command \showhyphens   has changed}
+\WarningFilter{microtype}{Unable to apply patch `footnote'}
+\usepackage{microtype}
+
 \WarningFilter{biblatex}{Patching footnotes failed}
 \usepackage[
 style=authoryear,
