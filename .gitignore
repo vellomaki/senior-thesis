@@ -3,9 +3,11 @@
 *.bbl
 *.bcf
 *.blg
+*.synctex(busy)
 *.fdb_latexmk
 *.fls
 *.log
+*.out
 *.pdf
 *.run.xml
 *.synctex.gz
