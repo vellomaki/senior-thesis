@@ -8,7 +8,11 @@
 \WarningFilter{biblatex}{Patching footnotes failed}
 \usepackage[
 style=authoryear,
-natbib
+natbib,
+doi=false,
+isbn=false,
+url=false,
+eprint=false
 ]{biblatex}
 \addbibresource{bibliography.bib}
 \setcounter{biburlnumpenalty}{6000}
@@ -77,12 +81,34 @@ natbib
 \maketitle
 
 \section{Introduction}
-We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:tc}).\footnote{This essay is part of an ongoing senior thesis, the latest version available at \url{https://github.com/vellomaki/senior-thesis}. My immense thanks to Jess H.K. Law for advising and steering me in this process.} Since \citet{milsarkExistentialSentencesEnglish1974}, there has been substantial development in their exploration (see \cite{mcnallyExistential2011} for a some 120 citation bibliography).
+We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:tc}).\footnote{This essay is part of an ongoing senior thesis, the latest version available at \url{https://github.com/vellomaki/senior-thesis}; see \S\ref{sec:appendix} for immediate revision. My immense thanks to Jess H.K. Law for advising and steering me in this process.} Since \citet{milsarkExistentialSentencesEnglish1974}, there has been substantial development in their exploration (see \cite{mcnallyExistential2011} for a some 120 citation bibliography).
 
 \begin{exe}
 	\ex {There will be a duck roasted on Arbor Day.\\
 		\null\hfill(\cite[ch.~1, ex.~12a]{milsarkExistentialSentencesEnglish1974})}\label{ex:tc}
 \end{exe}
+
+\begin{figure}[htb]
+	\centering
+	\begin{forest}
+		[IP
+		[DP [there, roof, name=there]]
+		[I' [I] [VP
+		[VP [V [be, roof, name=copula]]
+		[DP,name=pivot [D [a]]
+		[NP, name=restriction [cat, roof]]]]
+		[XP=PP, name=coda [here, roof]]]]]
+		\node[left=of there] (label-there) {expletive \textit{there}};
+		\node[right=of coda] (label-coda) {coda};
+		\node[right=of restriction] (label-restriction) {nominal restriction};
+		\node[right=2 of pivot] (label-pivot) {pivot/postcopular DP};
+		\draw[thick, dotted] (there) -- (label-there);
+		\draw[thick, dotted] (coda) -- (label-coda);
+		\draw[thick, dotted] (restriction) -- (label-restriction);
+		\draw[thick, dotted] (pivot) to[out=south east, in=west] (label-pivot);
+	\end{forest}
+	\caption{Anatomy of a TC --- \textit{There is a cat here.}}
+\end{figure}
 
 While the present essay does make some limited claims on TC with respect to novelty (and definites with respect to familiarity), the present essay rather concerns a rich syntactic product: relative clauses out of TCs (TRCs) as in (\ref{ex:trc}). To my knowledge first considered in \citet{carlsonAmountRelatives1977}, the phenomenon of interest is syntactically typified by a relative clause (RC) formation with a gap in the postcopular DP position of a TC:
 
@@ -109,7 +135,7 @@ This anti-indefiniteness is particularly striking against the well-known (anti-)
 My central claim is as (\ref{claim:central}). Meanwhile, definites and universals do not have novelty conditions and thus do not conflict.
 
 \begin{exe}
-    \ex {\textbf{Central Claim:} TRCs' anti-indefiniteness is a product of conflicting novelty requirements between the head determiner and the TC.}\label{claim:central}
+	\ex {\textbf{Central Claim:} TRCs' anti-indefiniteness is a product of conflicting novelty requirements between the head determiner and the TC.}\label{claim:central}
 \end{exe}
 
 Finally, and important to the analysis, I consider (what I believe to be) novel evidence with regards to the extent of novelty and familiarity: (\ref{ex:det-projection}) is unacceptable when the cat in question would be completely novel. This will motivate particular definitions for familiarity and novelty of definites and TCs respectively. Specifically, I claim TCs exhibit index-novelty\footnote{I understand the literature to typically consider ``(discourse) referent'' to mean ``variable'' or ``index'' (such that the \(x\) of \(\exists x \phi\) is a ``referent''). I find this terminology strange and inviting confusion so avoid it in preference for ``variable'' and ``index.'' Likewise, I unambiguously say that that entity involved with a ``referent'' is the ``referred entity'' and similar periphrastics, or sometimes just ``entity.''} in the sense of \citet{heimSemanticsDefiniteIndefinite1982} while definites' familiarity considers (merely) actual entities (coupled with a uniqueness check).
@@ -120,7 +146,7 @@ Finally, and important to the analysis, I consider (what I believe to be) novel 
 
 
 \section{Formalism}\label{sec:formalism}
-I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL). Since I wish to establish how the formalism works in each case, I will preface with its introduction; waffling about its details can be found in \S\ref{sec:wafflings}. This said, much of the argument can be made without reference to formalism.
+I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL).\footnote{See \S\ref{sec:appendix} for immediate revision.} Since I wish to establish how the formalism works in each case, I will preface with its introduction; waffling about its details can be found in \S\ref{sec:wafflings}. This said, much of the argument can be made without reference to formalism.\footnote{Of course, arguments without formalisms is mere gesturing; formalisms without arguments are impenetrable to understand. Thus, I present both a formalized and informal argument.}
 
 \subsection{Preliminaries}
 \citet{mcnallySemanticsEnglishExistential1997} presents a dynamic semantics of TCs whereby discourse referent/variable introduction is closer to a presupposition. She analyzes the core assertion of TCs to be that a property \(be_{exist}\) of the postcopular DP (i.e. \textit{cat} in the running examples) is that it has a nonempty extension. Of course, this is the case if and only if there exists a referent \(y\) such that \(y\) is in said extension. Then, she argues, novelty is provided by \textit{there} in the form \(y \not\in D(c)\) where \(D(c)\) is the domain of entities in the context.
@@ -144,12 +170,11 @@ meanwhile, the \textit{pre-image}\footnote{Note that \(f^{-1}\) is not formally 
 \[f^{-1}(B) \coloneqq \{x | \exists y \in B . xfy\}.\]
 The \textit{range} of \(f\) is \(f(X)\) and the \textit{domain} of \(f\) is \(\dom(f) \coloneqq f^{-1}(Y)\)
 
-Finally, I define the novelty \(\nu x\) and familiarity \(! x\) predicate-tests:
+Finally, I define the novelty \(\nu x\) and familiarity \(! x\) predicate-tests:\footnote{These should be presuppositions, see \S\ref{sec:appendix}.}
 
-% TODO: presuppositions... lead to undefinedness
 \begin{exe}
 	\ex {\(\alpha\llbracket\nu x\rrbracket\beta = 1 \operatorname{iff} (\forall y . y \in \dom \alpha \to \alpha(y) = \beta(y)) \land x \not\in \dom \alpha\) \\
-		(\(\alpha\) does not assign a value to \(x\))}
+		(\(\alpha\) does not assign a value to \(x\))\footnote{I am ignoring very important contributions from the coda (\textit{viz.} \cite{zucchiIngredientsDefinitenessDefiniteness1995}) for space and because it is slightly outside the immediate scope.}}
 	\ex {\(\alpha\llbracket! x\rrbracket\beta = 1 \operatorname{iff} \alpha = \beta \land \beta(x) \in \alpha(\Sigma \setminus \{x\})\)\\
 		(the entity \(\beta(x)\) is referred to by some other variable \(y \neq x\))}
 \end{exe}
@@ -176,14 +201,14 @@ This directly corresponds to the conjunct \(i \not\in \dom \alpha\) of \(\nu i\)
 		(*i=j)\hfill(Adapted from \cite[p.~101, ex.~13]{heimSemanticsDefiniteIndefinite1982})}\label{ex:indef-novelty}
 \end{exe}
 
-I will actually follow the traditional interpretation of indefinites in DPL as \(\exists u\). Not to get into waffling, but we can consider this to mean indefinites don't formally care about getting a novel index, just that whatever may be at that index doesn't matter.\footnote{This is a non-issue if one adopts \(\nu x = \exists x\); see \S\ref{sec:wafflings}.} An example of the assignment update-process for a TC is given in Figure~\ref{fig:tc}.\footnote{Notes on the diagram: The reverse order \(\nu x \cdot \exists x\) would also suffice, see below about the ordering with definites. I use fraktur characters \(\mathfrak{x}, \mathfrak{y}, \mathfrak{z}, \ldots \in D\) etc. to indicate entities. I use \(\lightning\) to indicate \(g \in \mathcal{G}\) failing the given test. \(g\) without a mapping superscript for a given index \(v\) may be assumed to be undefined for \(v\). Further, see \S\ref{sec:assignments} for why \(g\) fails the rightmost update in Figure~\ref{fig:tc}; I will hereafter ignore such trivial \(g\) from demonstrations.}
+I will actually follow the traditional interpretation of indefinites in DPL as \(\exists u\). Not to get into waffling, but we can consider this to mean indefinites don't formally care about getting a novel index, just that whatever may be at that index doesn't matter.\footnote{This is a non-issue if one adopts \(\nu x = \exists x\); see \S\ref{sec:wafflings}.} An example of the assignment update-process for a TC is given in Figure~\ref{fig:tc}.\footnote{Notes on the diagram: The reverse order \(\nu x \cdot \exists x\) would also suffice, see below about the ordering with definites. I use fraktur characters \(\mathfrak{x}, \mathfrak{y}, \mathfrak{z}, \ldots \in D\) etc. to indicate entities. I use \(\varnothing\) to indicate \(g \in \mathcal{G}\) failing the given test. \(g\) without a mapping superscript for a given index \(v\) may be assumed to be undefined for \(v\). Further, see \S\ref{sec:assignments} for why \(g\) fails the rightmost update in Figure~\ref{fig:tc}; I will hereafter ignore such trivial \(g\) from demonstrations.}
 
 
 \begin{figure}[ht]
 	\centering
 	\begin{tikzpicture}[xscale=2,yscale=.8]
 		\node (input-u) at (0,-1.5) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		%\node (input-u-abs) at (1,0) {\(\lightning\)};
+		%\node (input-u-abs) at (1,0) {\(\varnothing\)};
 		%\draw[->] (input-u) --  (input-u-abs);
 
 		\node (input) at (0,-2.5) {\(g\)};
@@ -197,14 +222,14 @@ I will actually follow the traditional interpretation of indefinites in DPL as \
 		\draw[->] (input) -- (Y);
 		\node (novel) at (1,-4) {\(\exists u\)};
 
-        \draw[->] (input-u) -- (input-novel);
-        \draw[->] (input-u) -- (X);
-        \draw[->] (input-u) -- (Y);
+		\draw[->] (input-u) -- (input-novel);
+		\draw[->] (input-u) -- (X);
+		\draw[->] (input-u) -- (Y);
 
 		\node (input-exist) at (2,0) {\(g\)};
 		\node (EX) at (2,-1) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
 		\node (EY) at (2,-2) {\(g^{u\,\mapsto\,\mathfrak{y}}\)};
-		\node (E-abs) at (2,-3) {\(\lightning\)};
+		\node (E-abs) at (2,-3) {\(\varnothing\) \rlap{(\(g(u)\) defined)}};
 		\draw[->] (input-novel) -- (EX);
 		\draw[->] (input-novel) -- (EY);
 		\draw[->] (input-novel) -- (input-exist);
@@ -218,8 +243,8 @@ I will actually follow the traditional interpretation of indefinites in DPL as \
 		%\draw[->] (Y) -- (input-exist);
 		\node (exist) at (2,-4) {\(\nu u\)};
 
-		\node (input-abs) at (3,0) {\(\lightning\)};
-		\node (A-abs) at (3,-1) {\(\lightning\)};
+		\node (input-abs) at (3,0) {\(\varnothing\) \rlap{(\(g(u)\) undefined; see \S\ref{sec:assignments})}};
+		\node (A-abs) at (3,-1) {\(\varnothing\) \rlap{(\(g(u)\) not a cat here)}};
 		\node (B'') at (3, -2) {\(g^{u\,\mapsto\,\mathfrak{y}}\)};
 		\draw[->] (input-exist) -- (input-abs);
 		\draw[->] (EX) -- (A-abs);
@@ -245,16 +270,16 @@ An example demonstration of this is given in Figure~\ref{fig:tc-def}. A snag her
 	\centering
 	\begin{tikzpicture}[xscale=2,yscale=.8]
 		\node (no-else-input) at (0,2) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		\node (no-else-familiar) at (1,2) {\(\lightning\mathrlap{\lnot \exists v \neq u . g(v) = g(u)}\)};
+		\node (no-else-familiar) at (1,2) {\(\varnothing\) \rlap{(\(\lnot \exists v \neq u . g(v) = g(u)\))}};
 		\draw[->] (no-else-input) -- (no-else-familiar);
 
 		\node (unfamiliar-input) at (0,1) {\(g^{v\,\mapsto\,\mathfrak{x}}\)};
-		\node (unfamiliar-familiar) at (1,1) {\(\lightning\)\rlap{\(g(u)\) undefined (see \S\ref{sec:assignments})}};
+		\node (unfamiliar-familiar) at (1,1) {\(\varnothing\) \rlap{(\(g(u)\) undefined)}};
 		\draw[->] (unfamiliar-input) -- (unfamiliar-familiar);
 
 		\node (input) at (0,0) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
 		\node (familiar) at (1,0) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
-		\node (novel) at (2,0) {\(\lightning\)\rlap{\(g(u)\) defined}};
+		\node (novel) at (2,0) {\(\varnothing\) \rlap{(\(g(u)\) defined)}};
 		\draw[->] (input) -- (familiar);
 		\draw[->] (familiar) -- (novel);
 
@@ -318,7 +343,7 @@ These strongly indicate that TCs cannot categorically assert (even just hearer-)
 	\begin{tikzpicture}[xscale=2,yscale=.8]
 		\node (no-alt-input) at (0,1) {\(g\)};
 		\node (no-alt-NX) at (1,1) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		\node (no-alt-FX) at (2,1) {\(\lightning\)};
+		\node (no-alt-FX) at (2,1) {\(\varnothing\)};
 		\draw[->] (no-alt-input) -- (no-alt-NX);
 		\draw[->] (no-alt-NX) -- (no-alt-FX);
 
@@ -328,8 +353,8 @@ These strongly indicate that TCs cannot categorically assert (even just hearer-)
 		\node (NY) at (1,-1) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{y}}}\)};
 		\node (NX) at (1,-2) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
 
-		\node (Fg) at (2,0) {\(\lightning\)};
-		\node (FY) at (2,-1) {\(\lightning\)};
+		\node (Fg) at (2,0) {\(\varnothing\)};
+		\node (FY) at (2,-1) {\(\varnothing\)};
 		\node (FX) at (2,-2) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
 
 		\draw[->] (input) -- (Ng);
@@ -403,7 +428,7 @@ We pointed out above that TCs introduce indices. Let us return to the garden. Sh
 		\node at (0,0) (input) {\(g\)};
 		\node at (1,0) (novel) {\(g^{u\,\mapsto\,\mathfrak{C}}\)};
 		\node at (2,0) (garden-cat) {\(g^{u\,\mapsto\,\mathfrak{C}}\)};
-		\node at (3,0) (familiar) {\(\lightning\)};
+		\node at (3,0) (familiar) {\(\varnothing\)};
 		\node[anchor=west] at (familiar.east) (familiar-expl) {\(\lnot \exists v \neq u . g(v) = g(u)\)};
 		\node at (0,-1) (label-input) {Input};
 		\node at (1,-1) (label-novel) {\(\nu u\)};
@@ -631,7 +656,7 @@ I will just mention the last few considerations: The copula of a TC can generall
 			\ex {Who's there in the driveway.}
 		\end{xlist}}
 	\ex {How much milk's there in the driveway?}\label{ex:how-much-reduct}
-	\ex[?] {There isn't the water that there's in the tub in the sink.}\label{ex:selkirk-reduct}
+	\ex[?] {There isn't the water in the sink that there's in the tub.}\label{ex:selkirk-reduct}
 \end{exe}
 
 \subsection{Verbal TRCs}
@@ -649,6 +674,9 @@ Finally, TRCs may allow across-the-board movement:
 \begin{exe}
 	\ex {The bathroom that there either isn't or there is in a weird place needs better signage.}
 \end{exe}
+
+\section{Appendix}\label{sec:appendix}
+Too soon before submission to properly revise this essay, it has come to my attention that the above formalism is not how DPT is meant to work. I was working off the assumption that the full space of assignment functions are possible for an out-of-the-blue utterance, whereas apparently we standardly assume starting from a state of ``no knowledge.'' For space and time, I will only sketch a straightforward revision which maintains the informal discussion above: First, abadon the theorem on undefinedness inducing falsity, the resulting sentences are simply undefined (and thus have no valid outputs). In fact, allow assignment to empty individuals \(\varepsilon \in D\) defined such that every relation \(R\) is undefined for \(\varepsilon\) (or false, it shouldn't matter much). Take assignments to be well-defined functions and the starting assignment \(g_0 : x \mapsto \varepsilon\) for all \(x \in \Sigma\). Then, domain is \(\dom g \coloneqq g^{-1}(D \setminus \{\varepsilon\})\); novelty \(\nu x\) is a presupposition on \(\exists x\): \(g\llbracket\exists_\nu x\rrbracket h \equiv g \llbracket\exists x\rrbracket h\), defined iff \(x \not\in \dom g\); familiarity is likewise a presupposition \(g\llbracket\exists_! x\rrbracket h \equiv g = h\), defined iff \(x \in \dom g\). This very much aligns with Heim and McNally. The TC and pivot's presuppositions must apply at the same time so TC-novelty and definite-familiarity contradict, but TC- and indefinite-novelty do not. TRCs are then essentially definites anaphoric to their RCs but still projecting the familiarity presupposition on the input \(g_0\). The absoluteness of this anaphoricity is given by some pragmatic/semantic constraint on coherence (see \cite{vanriemsdijkFreeRelatives2006, vonfintelAmountRelativesMeaning1999, shimoyamaInternallyHeadedRelative1999} for similar ideas to this effect elsewhere). Indefinites are not generally anaphoric and thus generally unacceptable by whatever coherence constraint. Those select acceptable indefinite TRCs are generally partititive (\cite{grosuAmountRelatives2017}) which might be analyzed as anaphora.
 
 \begin{raggedright}
 	\printbibliography
