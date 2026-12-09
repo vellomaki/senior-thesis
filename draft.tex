@@ -81,7 +81,7 @@ eprint=false
 \maketitle
 
 \section{Introduction}
-We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:tc}).\footnote{This essay is part of an ongoing senior thesis, the latest version available at \url{https://github.com/vellomaki/senior-thesis}; see \S\ref{sec:appendix} for immediate revision. My immense thanks to Jess H.K. Law for advising and steering me in this process.} Since \citet{milsarkExistentialSentencesEnglish1974}, there has been substantial development in their exploration (see \cite{mcnallyExistential2011} for a some 120 citation bibliography).
+We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:tc}).\footnote{This essay is part of an ongoing senior thesis, the latest version available at \url{https://github.com/vellomaki/senior-thesis}. My immense thanks to Jess H.K. Law for advising and steering me in this process.} Since \citet{milsarkExistentialSentencesEnglish1974}, there has been substantial development in their exploration (see \cite{mcnallyExistential2011} for a some 120 citation bibliography).
 
 \begin{exe}
 	\ex {There will be a duck roasted on Arbor Day.\\
@@ -110,7 +110,7 @@ We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:t
 	\caption{Anatomy of a TC --- \textit{There is a cat here.}}
 \end{figure}
 
-While the present essay does make some limited claims on TC with respect to novelty (and definites with respect to familiarity), the present essay rather concerns a rich syntactic product: relative clauses out of TCs (TRCs) as in (\ref{ex:trc}). To my knowledge first considered in \citet{carlsonAmountRelatives1977}, the phenomenon of interest is syntactically typified by a relative clause (RC) formation with a gap in the postcopular DP position of a TC:
+While the present essay does make some limited claims on TCs with respect to novelty (and definites with respect to familiarity), the present essay rather concerns a rich syntactic product: relative clauses out of TCs (TRCs) as in (\ref{ex:trc}). To my knowledge first considered in \citet{carlsonAmountRelatives1977}, the phenomenon of interest is syntactically typified by a relative clause (RC) formation with a gap in the postcopular DP position of a TC:
 
 \begin{exe}
 	\ex {The people there were at that time only lived a few decades.\\
@@ -146,7 +146,7 @@ Finally, and important to the analysis, I consider (what I believe to be) novel 
 
 
 \section{Formalism}\label{sec:formalism}
-I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL).\footnote{See \S\ref{sec:appendix} for immediate revision.} Since I wish to establish how the formalism works in each case, I will preface with its introduction; waffling about its details can be found in \S\ref{sec:wafflings}. This said, much of the argument can be made without reference to formalism.\footnote{Of course, arguments without formalisms is mere gesturing; formalisms without arguments are impenetrable to understand. Thus, I present both a formalized and informal argument.}
+I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL). Since I wish to establish how the formalism works in each case, I will preface with its introduction; waffling about its details can be found in \S\ref{sec:wafflings}. This said, much of the argument can be made without reference to formalism.\footnote{Of course, arguments without formalisms is mere gesturing; formalisms without arguments are impenetrable to understand. Thus, I present both a formalized and informal argument.}
 
 \subsection{Preliminaries}
 \citet{mcnallySemanticsEnglishExistential1997} presents a dynamic semantics of TCs whereby discourse referent/variable introduction is closer to a presupposition. She analyzes the core assertion of TCs to be that a property \(be_{exist}\) of the postcopular DP (i.e. \textit{cat} in the running examples) is that it has a nonempty extension. Of course, this is the case if and only if there exists a referent \(y\) such that \(y\) is in said extension. Then, she argues, novelty is provided by \textit{there} in the form \(y \not\in D(c)\) where \(D(c)\) is the domain of entities in the context.
@@ -160,7 +160,6 @@ While I do not at this time wish to adopt McNally's entire analysis, I will run 
 
 To my knowledge, the syntactic-semantic analysis of relative clauses is a bit of an open problem with regards to whether or not the head noun should reconstruct into the RC (see, e.g., \cite{bhattRaisingAnalysisRelative2002, cinqueSyntaxRelativeClauses2020} for discussion). For simplicity and concreteness, I will assume reconstruction, though the semantics should be workable for a variety of non-reconstructive analyses.
 
-
 \subsection{Dynamic Predicate Logic}
 I largely follow the dynamic predicate logic (DPL) of \citet{groenendijkDynamicPredicateLogic1991} (henceforth G\&S). In the goal of brevity and readability, I will identify a predicate \(R\) with its interpretation \(F(R)\); likewise \(F(t) = t\) for constants \(t\). I will further abbreviate \(\langle \llbracket t \rrbracket_g \rangle = \llbracket t \rrbracket_g\). Finally, I often skip over a number of obvious steps in derivations and omit a great many brackets and parentheses.
 
@@ -170,14 +169,18 @@ meanwhile, the \textit{pre-image}\footnote{Note that \(f^{-1}\) is not formally 
 \[f^{-1}(B) \coloneqq \{x | \exists y \in B . xfy\}.\]
 The \textit{range} of \(f\) is \(f(X)\) and the \textit{domain} of \(f\) is \(\dom(f) \coloneqq f^{-1}(Y)\)
 
-Finally, I define the novelty \(\nu x\) and familiarity \(! x\) predicate-tests:\footnote{These should be presuppositions, see \S\ref{sec:appendix}.}
+A substantial departure from G\&S is that I allow assignment functions to be partial such that \(g : \Sigma \to D\) may be undefined for some variable \(x \in \Sigma\) (\(\Sigma\) being the set of variables/indices, \(D\) the set of entities). This is equivalent to saying \(x \not\in \dom(g)\). See \S\ref{sec:wafflings} for more.
+
+Finally, I define the novelty \(\nu x\) and familiarity \(! x\) predicate-tests:
 
 \begin{exe}
-	\ex {\(\alpha\llbracket\nu x\rrbracket\beta = 1 \operatorname{iff} (\forall y . y \in \dom \alpha \to \alpha(y) = \beta(y)) \land x \not\in \dom \alpha\) \\
+	\ex {\(\alpha\llbracket\nu x\rrbracket\beta \operatorname{iff} (\forall y . y \in \dom \alpha \to \alpha(y) = \beta(y)) \land x \not\in \dom \alpha\) \\
 		(\(\alpha\) does not assign a value to \(x\))\footnote{I am ignoring very important contributions from the coda (\textit{viz.} \cite{zucchiIngredientsDefinitenessDefiniteness1995}) for space and because it is slightly outside the immediate scope.}}
-	\ex {\(\alpha\llbracket! x\rrbracket\beta = 1 \operatorname{iff} \alpha = \beta \land \beta(x) \in \alpha(\Sigma \setminus \{x\})\)\\
+	\ex {\(\alpha\llbracket! x\rrbracket\beta \operatorname{iff} \alpha = \beta \land \beta(x) \in \alpha(\Sigma \setminus \{x\})\)\\
 		(the entity \(\beta(x)\) is referred to by some other variable \(y \neq x\))}
 \end{exe}
+
+I will note that these are traditionally presuppositions inducing undefinedness when not satisfied. To my understanding, the difference between presuppositional undefinedness and truth-conditional falsity is hazy in DPL: Truth in DPL is defined with respect to assignment functions so that \(g \models \phi\) if and only if there is a ``continuation'' \(h\) with \(g \llbracket\phi\rrbracket h\). Given an input \(g\), if failure of \(\nu x\) or \(!x\) in \(\phi\) induces some flavor of undefinedness then it can certainly be said that there is no such continuation \(h\). Therefore, \(g \not\models \phi\). So ``undefinedness'' is functionally equivalent to ``falsity.'' See \S\ref{sec:wafflings} for more.
 
 
 \section{TCs, Novelty, and Anti-Definiteness}\label{sec:tc-novelty}
@@ -572,10 +575,19 @@ I will conclude with some gritty details of the formalism in the next section be
 
 \section{Wafflings on the Formalism}\label{sec:wafflings}
 \subsection{Assignment Functions}\label{sec:assignments}
-Note that assignment functions are well-defined in \citet{groenendijkDynamicPredicateLogic1991} (G\&L) whereas I allow them to be merely partial, i.e. having being undefined on some \(v \in \Sigma\). This is because index-novelty of \(v\) is defined such \(v\) is not in the domain \(\dom(g)\) of the input \(g\) in systems like Heim's and McNally's. G\&L handle index-novelty in a destructive manner via. random resets \(g[x]h\). Precise formal-theory distinction between partial and well-defined \(g\) comes down to a bunch of waffling as I see it.\footnote{We can also throw into the ring here assignment to empty individuals ``\(v \mapsto \varepsilon\)'' as an alternative to ``\(g(v)\) undefined.'' But then we have to juggle \(\varepsilon\) around in the rest of the logic. Note further we have to distinguish \(\varepsilon\) being a formal entity \(\varepsilon \in D\) vs. merely a possible assignment \(g : \Sigma \to D \cup \{\varepsilon\}\) (\(g\) well-defined).}
+Note that assignment functions are well-defined in \citet{groenendijkDynamicPredicateLogic1991} (G\&L) whereas I allow them to be merely partial, i.e. having being undefined on some \(v \in \Sigma\). This is because index-novelty of \(v\) is defined such \(v\) is not in the domain \(\dom(g)\) of the input \(g\) in systems like Heim's and McNally's. G\&L handle index-novelty in a destructive manner via. random resets \(g[x]h\). Precise formal-theory distinction between partial and well-defined \(g\) comes down to a bunch of waffling as I see it.\footnote{We can also throw into the ring here assignment to empty individuals ``\(v \mapsto \varepsilon\)'' as an alternative to ``\(g(v)\) undefined.'' But then we have to juggle \(\varepsilon\) around in the rest of the logic. Note further we have to distinguish \(\varepsilon\) being a formal entity \(\varepsilon \in D\) vs. merely a possible assignment \(g : \Sigma \to D \cup \{\varepsilon\}\) (\(g\) well-defined).
+
+	We can also consider systems wherein the set of variables over which assignment functions are defined mutates dynamically.} Short of digging into obtusely high levels of formal logic, I don't see how either is completely unworkable---or even much more so than the other.
+
+I mentioned above that novelty and familiarity are traditionally presuppositions inducing undefinedness but that this ultimately is irrelevant to truth in DPL. An edge case is if ``undefinedness'' means some variety of ``\(g\) is catastrophically malformed;'' any sensible interpretation of this should entail something along the lines of ``\(g\) is not an assignment function'' so that the \(\models\) relation (between assignment functions and formulas) is either undefined or outright false for \(g \models \phi\).\footnote{It has been pointed out to me that we should be able to interpret definites ``out-of-the-blue'':
+
+	\begin{exe}
+		\ex {The cat_u has a hat.}
+	\end{exe}
+
+	And some flavor of needing to ensure that \(u\) has been instantiated by \(g\). My understanding is that this is based on the assumption that discourse starts with a ``fresh assignment function'' \(g_0\)---either \(g_{0}\) undefined for all \(\Sigma\), maps all \(\Sigma\) to an empty individual \(\varepsilon\), or is just well-defined but completely random. I think this simply cannot be the case. Perhaps we do literally start with such a \(g_{0}\), but context obviously has to be able to populate certain variables before any interpretation can take place. No utterance exists \textit{tabula rasa} in a void.}
 
 Metatheoretically, following Heimian index-familiarity accounts of definiteness, \(i \in \dom(g)\) is vacuous if \(\dom(g) = \Sigma\) (of course, I argue this is vacuous anyway given treatment of relating variables to properties via assignment functions). Meanwhile, index-novelty as \(g[x]h\) is destructive on the value of \(x\),\footnote{I can neither prove nor disprove such; I am simply not comfortable enough in the metatheoretic philosophy behind DPL. \(\nu\) might be equatable with \(\exists\) in DPL, but one must be careful that Heim's indefinites-facts hold.} which seems to just shift the issue to index assignment; this may be desirable.
-
 
 \subsection{Vacuity of Index-Familiarity}
 I have repeatedly made mention to the fact that index-familiarity of the form \(i \in \dom g\) is vacuous given variables and predicates being mediated by \(g\). I prove this in the following theorem, but let me first note the definition of a partial function: a \textit{partial function} \(f : X \to Y\) is a relation between \(X\) and \(Y\) such that \(xfy \land xfz \to y = z\). \(f\) is said to \textit{undefined} on \(x \in X\) if and only if \(\lnot \exists y . xfy\). Finally, equality and function application: \(\exists y . xfy \to f(x) = y\) (by definition, this \(y\) is unique).
@@ -611,7 +623,9 @@ We may then immediately put this corollary in the context of DPL:
 	\[i \in \dom g \land g(x) \in R \equiv g(x) \in R.\]
 \end{corollary}
 
-That is, \(i \in \dom g\) is vacuous given predicate interpretation with variables \(\llbracket R x \rrbracket\) is mediated by an assignment function. So while we could define familiarity \(!x\) to conjoin with \(i \in \dom g\), that is immediately vacuous as soon as that assignment \(g(i)\) is actually called upon. Even a minimal utterance \textit{Her_i.} isn't merely asserting \(i \in \dom g\). Finally, do note that even without stating such partial functions induce falsity, they are otherwise malformed and can thus be treated as false for purposes of assignment relations \(\llbracket \cdot \rrbracket\).
+That is, \(i \in \dom g\) is vacuous given predicate interpretation with variables \(\llbracket R x \rrbracket\) is mediated by an assignment function. So while we could define familiarity \(!x\) to conjoin with \(i \in \dom g\), that is immediately vacuous as soon as that assignment \(g(i)\) is actually called upon. Even a minimal utterance \textit{Her_i.} isn't merely asserting \(i \in \dom g\).
+
+Finally, even without stating such partial functions induce falsity, they are otherwise malformed and can thus be treated as false within DPL for purposes of assignment relations \(\llbracket \cdot \rrbracket\) as observed above.
 
 \subsection{Entity-Based Familiarity}\label{sec:entity-familiarity}
 Our definition of familiarity \(g\llbracket ! x\rrbracket h \coloneqq g = h \land h(x) \in g(\Sigma \setminus \{x\})\) is odd coming from the Heimian index-familiarity tradition. I reason that this is the appropriate understanding of familiarity in DPL. (i) As seen in the previous section, Heimian \(i \in \dom g\) is largely vacuous, so we do need a new account of familiarity, or else ellide it from the formal language. I also point out that (ii) entity-familiarity (though not quite this form) is implied by Heimian index-familiarity: if a phrase has a familiar index, then it must be referred to a familiar entity---i.e. that entity referred by the familiar index. Finally, this is almost exactly the position of anaphoric definites such as outlined by \citet{lawWeNeedTwo2025} (L\&L): a definite noun phrase is assigned itsown index \(u\) and is interpreted as a composition of index instantiation \(\exists u\), anaphoric reference \(u = v\) to another index \(v\), and a uniqueness check \(1_u\) on \(u\) as in (\ref{ex:law-def-interpretation}).
@@ -674,9 +688,6 @@ Finally, TRCs may allow across-the-board movement:
 \begin{exe}
 	\ex {The bathroom that there either isn't or there is in a weird place needs better signage.}
 \end{exe}
-
-\section{Appendix}\label{sec:appendix}
-Too soon before submission to properly revise this essay, it has come to my attention that the above formalism is not how DPT is meant to work. I was working off the assumption that the full space of assignment functions are possible for an out-of-the-blue utterance, whereas apparently we standardly assume starting from a state of ``no knowledge.'' For space and time, I will only sketch a straightforward revision which maintains the informal discussion above: First, abadon the theorem on undefinedness inducing falsity, the resulting sentences are simply undefined (and thus have no valid outputs). In fact, allow assignment to empty individuals \(\varepsilon \in D\) defined such that every relation \(R\) is undefined for \(\varepsilon\) (or false, it shouldn't matter much). Take assignments to be well-defined functions and the starting assignment \(g_0 : x \mapsto \varepsilon\) for all \(x \in \Sigma\). Then, domain is \(\dom g \coloneqq g^{-1}(D \setminus \{\varepsilon\})\); novelty \(\nu x\) is a presupposition on \(\exists x\): \(g\llbracket\exists_\nu x\rrbracket h \equiv g \llbracket\exists x\rrbracket h\), defined iff \(x \not\in \dom g\); familiarity is likewise a presupposition \(g\llbracket\exists_! x\rrbracket h \equiv g = h\), defined iff \(x \in \dom g\). This very much aligns with Heim and McNally. The TC and pivot's presuppositions must apply at the same time so TC-novelty and definite-familiarity contradict, but TC- and indefinite-novelty do not. TRCs are then essentially definites anaphoric to their RCs but still projecting the familiarity presupposition on the input \(g_0\). The absoluteness of this anaphoricity is given by some pragmatic/semantic constraint on coherence (see \cite{vanriemsdijkFreeRelatives2006, vonfintelAmountRelativesMeaning1999, shimoyamaInternallyHeadedRelative1999} for similar ideas to this effect elsewhere). Indefinites are not generally anaphoric and thus generally unacceptable by whatever coherence constraint. Those select acceptable indefinite TRCs are generally partititive (\cite{grosuAmountRelatives2017}) which might be analyzed as anaphora.
 
 \begin{raggedright}
 	\printbibliography
