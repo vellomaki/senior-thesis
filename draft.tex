@@ -80,6 +80,138 @@ eprint=false
 \begin{document}
 \maketitle
 
+\section{Details of Dynamic Predicate Logic}
+\subsection{Presupposition}\label{sec:presupposition}
+\subsubsection{Background}
+As commonly treated, presuppositions are felicity conditions on input contexts.\footnote{References here are variously Karttunen, esp. \citet{karttunenPresuppositionLinguisticContext1974}, as well as \citet{beaverPresuppositionAssertionDynamic2001} and citations therein among others, I have frankly lost track of who said what.} When a statement \(\phi_\psi\) with a presupposition \(\psi\) which is not satisfied by a given context \(C\) (i.e. \(C \not\models \psi\)), we want to say that that statement \(\phi_\psi\) is neither true nor false in \(C\), that \(C\) does not admit \(\phi_\psi\) for evaluation, that \(\phi_\psi\) is undefined given \(C\), etc.
+
+\begin{exe}
+	\ex {\begin{xlist}
+			\ex {Jane noticed Fido was hungry.}
+			\ex {Fido was hungry.}
+		\end{xlist}}\label{ex:presup:hungry-fido}
+	\ex {\begin{xlist}
+			\ex {The King of France is bald.}
+			\ex {There is a King of France.}
+		\end{xlist}}\label{ex:presup:king-of-france}
+\end{exe}
+
+In the above, the (a) sentences presuppose the (b) ones---it is infelicitous to even consider the truth or falsity of (a) in any context that doesn't hold (b). For the sake of exposition, I will take the common undefinedness interpretation of presuppositions so that, given a context \(C\), if (b) is false, then (a) is undefined. The major upshot of undefinedness for \(\phi\), which I will make use of throughout, is that they induce malformedness in formulas \(\xi\) containing them (i.e. of which \(\phi\) is a subformula) so that certain classes of presuppositions are inherent to the semantics or to ``asking the question.''
+
+A case in point is covered in \S\ref{sec:partial-vacuity}: if a partial assignment function \(g : \Sigma \to D\) is undefined for a given variable \(x \in \Sigma\), then for any 1-ary predicate \(R\), \(R(g(x))\) is itself undefined. Thus, we do not need Heimian index-familiarity presuppositions \(x \in \dom g\) if we assume partial assignment functions.
+
+\subsubsection{Presupposition in DPL}
+Now, as we follow \cite{groenendijkDynamicPredicateLogic1991} (G\&S)'s Dynamic Predicate Logic (DPL), I wish to take an aside to discuss the nature of presupposition in DPL. In DPL, concerning itself chiefly with anaphora, contexts are largely equatable with assignment functions \(G \ni g : \Sigma \to D\) (where \(\Sigma\) is the set of variables/indices and \(D\) is the set/domain of individuals), and I will follow this. At that, as I understand it, G\&S are chiefly concerned with ``context-changes'' interpreted as relations \(\llbracket\phi\rrbracket \subseteq G \times G\) between assignment functions. But then, how are we to fit presuppositional undefinedness into this system?
+
+Let me first recast the relation \(\llbracket\phi\rrbracket\) (for the moment ignoring presuppositions): Under G\&S, this is a relation between assignment functions \(\langle g,h \rangle \in \llbracket\phi\rrbracket\).\footnote{I will use set-inclusion \(\langle x,y \rangle \in R\), infix \(xRy\), and prefix \(R(x,y)\) notations largely interchangably, with one or another used to highlight a certain view of the situation, simply calculations, or otherwise help in readability. I will also throw in, to be introduced momentarily, functional notation: \(y \in R(x)\).} Now, I will recast this relation on \(G \times G\) into a multivalued function \(G \to \mathcal{P}(G)\):\footnote{Where \(\mathcal{P}(A)\) is the power set of the set \(A\).}
+\[\llbracket \phi \rrbracket (g) \coloneqq \{h \mid \langle g,h \rangle \in {}_{\text{G\&S}}\llbracket \phi \rrbracket\}\]
+where \({}_{\text{G\&S}}\llbracket \phi \rrbracket \subseteq G \times G\) is G\&S's original interpretation relation. Thus,
+\[\langle g,h \rangle \in {}_{\text{G\&S}}\llbracket \phi \rrbracket \equiv h \in \llbracket \phi \rrbracket(g).\]
+
+One may work out that this is indeed a simple recasting of G\&S's definition. What is striking is that falsity is simply being the empty set:
+\[g \not\models \phi \mathrel{\operatorname{iff}} \llbracket \phi \rrbracket (g) = \varnothing.\]
+
+With this multivalued-function interpretation of \(\llbracket \phi \rrbracket\), we get an immediate interpretation of presuppositional undefinedness: \(\phi\) is said to \textit{presuppose} iff \(\llbracket \phi \rrbracket : G \to \mathcal{P}(G)\) is partial,\footnote{Be careful that \(g\) being ``malformed'' should \textit{not} mean there is no true output \(h\) for \(\phi\) as this directly means, under G\&S's definitions, that \(g \not\models \phi\). That is, it is calling ``undefined'' just ``false.''}. I intentionally do not make reference to the presupposition \(\psi\)\footnote{Note that presuppositions \(\psi\) are predicates on assignment functions \(G \to \{0,1\}\), not necessarily DPL formulas. Though I will generally denote presuppositions \(\psi = \lambda g . g \models \pi\) based on DPL-formulas \(\pi\) with just the underlying formula \(\pi\). This should not be ambiguous in use.} involved to permit cases where \(\psi\) is obscure---though it can be generally generated as \(\psi = \lambda g . g \in G \setminus G_\phi\), where \(G_\phi\) is the domain of definition of \(\llbracket\phi\rrbracket\).
+
+Technically, every function \(G \to \mathcal{P}(G)\) is partial, even the well-defined ones with \(G = G_\phi\) and totally undefined ones with \(\varnothing = G_\phi\). Thus, we say that \(\phi\) \textit{strictly presupposes} iff \(G_\phi \neq G\). For those formulas ``without presuppositions,'' \(\psi = \top\) the tautology, so that \(G_\phi = G\). We are usually interested in those strictly presupposing formulas when talking about presupposition.
+
+When \(\phi\) is otherwise well-defined but we wish to talk about it carrying a presupposition \(\psi\), following the common subscript notation for presuppositions \(\phi_\psi\), we can generally write as so:
+
+\begin{exe}
+	\ex {Given \(\phi\) is not strictly presupposing and \(\psi\) is a predicate on assignment functions (interpreted as \(\operatorname{id} : g \mapsto g\) partial), then \(\llbracket\phi_\psi\rrbracket \coloneqq \llbracket \phi \rrbracket \circ \psi\).\footnote{This should be workable into something of the shape \(\llbracket\phi_\psi\rrbracket = \llbracket\psi;\phi\rrbracket\) where \(\psi\) is some formalized presupposition in the manner that G\&S have `tests' and `conditions'. Though I have not had the chance to work out the calculus.}}
+\end{exe}
+
+As some final notes: It should be clear that the interpretation function, elliding the formula \(\phi\), is a multiplace function \(\llbracket \cdot \rrbracket : \Phi \to G_\psi \to \mathcal{P}(G)\) from the DPL-formulas \(\Phi \ni \phi\). Further, most of G\&S's section 3 follows immediately from the \(h \in \llbracket \phi \rrbracket(g)\) relation. For example, truth \(g \models \phi\) shifts from G\&S's \(\exists h [\langle g,h \rangle \in \llbracket\phi\rrbracket]\) to \(\exists h [h \in \llbracket\phi\rrbracket (g)]\) and presuppositions follow immediately throughout.
+
+\subsection{Existential Closure and the Interpretation of Indefinites}\label{sec:closure-indefinites}
+One of G\&S's main benefits is that ``DPL allows us to translate an indefinite term uniformly as an existentially quantified phrase \textit{in situ}, i.e., when and where we encounter it in a structure, without any need of reanalysis,'' (p.~51). I would like to take a moment to revise this: DPL allows uniform, compositional interpretation of indefinites and does not need appealing to invisable necessity operators or parasitic binding; however, I claim that even in DPL, indefinites should not translate as existential quantifiers \textit{qua} quantifiers. Rather, I will show that DPL should treat indefinites in the Heimian manner as bare variables with a seperate rule of existential closure, and thus should also have index-novelty presuppositions.
+
+\subsubsection{Existential Closure}\label{sec:existential-closure}
+One of the predominate benefits of systems of existential closure as in \citet[p.~33]{heimSemanticsDefiniteIndefinite1982} is accounting for indefinites' exceptional scoping abilities. The complement clause of \textit{rumor} is a scope-island: the universal import of \textit{each} in (\ref{ex:rumor-scope}) cannot scope above \textit{rumor} to create a \textit{de re} reading, which requires a rumor for each of my students. However, an indefinite in (\ref{ex:rumor-indef}) is exceptionally scopally ambiguous, permitting both \textit{de dicto} (\ref{ex:rumor-indef-dicto}) and \textit{de re} (\ref{ex:rumor-indef-re}) readings.
+
+\begin{exe}
+	\ex {(\cite{fodorReferentialQuantificationalIndefinites1982}, ex.~56)\\
+		John overheard the rumor that each of my students had been called before the dean.
+		\begin{xlist}
+			\ex[\ok] {(rumor > \(\forall\)) \textit{de dicto:} John overhead the rumor ``each of [speaker]'s students has been called before the dean.''}\label{ex:rumor-scope-dicto}
+			\ex[*] {(\(\forall\) > rumor) \textit{de re:} For each of my students, John overheard the rumor that they had been called before the dean.}\label{ex:rumor-scope-re}
+		\end{xlist}}\label{ex:rumor-scope}
+	\ex {(\cite{fodorReferentialQuantificationalIndefinites1982}, ex.~58)\\
+		John overheard the rumor that a student of mine had been called before the dean.
+		\begin{xlist}
+			\ex[\ok] {(rumor > \(\exists\)) \textit{de dicto:} John overheard the rumor ``a student of [speaker]'s has been called before the dean.''}\label{ex:rumor-indef-dicto}
+			\ex[\ok] {(\(\exists\) > rumor) \textit{de re:} There is a student of mine such that John overheard the rumor that they had been called before the dean. (e.g. the rumor was about Mary)}\label{ex:rumor-indef-re}
+		\end{xlist}}\label{ex:rumor-indef}
+\end{exe}
+
+Given existential closure, this is naturally handled by interpreting the indefinites as bare variables and closing either within the embedded CP yielding \textit{de dicto} (\ref{ex:rumor-indef-dicto}) or above the matrix yielding \textit{de re} (\ref{ex:rumor-indef-re}). As other quantifiers such as \textit{each} (\ref{ex:rumor-scope}) do not engage in such long distance binding, they tidely obey the scope-island.
+
+On the other hand, as QR is not available here, a DPL without existential closure is forced to interpret \textit{de dicto}, something like (\ref{ex:rumor-dpl-no-closure}), and predicts \textit{de re} readings are unavailable contrary to the fact.
+
+\begin{exe}
+	\ex {\(\iota r ; \text{rumor}(\exists x ; \text{called}\,x)(r) ; \text{heard}(J,r)\)}\label{ex:rumor-dpl-no-closure}
+\end{exe}
+
+It should be noted that DPL does generally permit wide readings---(\ref{ex:wide-object}) can be interpreted with the indefinite's existential import outside both the universal's restrictive and nuclear scopes. However, this depends on Quantifier Raising (QR) in LF. Hyper-ordinary, surface-position interpretation of indefinites only gives low readings, just like most all semantic theories. The ``\textit{in situ}'' translation DPL does buy us is that within the sentence, i.e., we do not need exceptional QR into supra-sentential textual phrases nor existential closure at such levels. Interpretation is well constrained to the sentence.
+
+\begin{exe}
+	\ex {(\ok \(\exists > \forall\), \ok \(\forall > \exists\)) Every boy climbed a tree.}\label{ex:wide-object}
+\end{exe}
+
+\subsubsection{Index Novelty}\label{sec:index-novelty}
+Now, with existential closure, we need a method to ensure that indefinites are assigned different indices. Heim derives her Novelty Condition from examples like (\ref{ex:indef-and-indef}).
+
+\begin{exe}
+	\ex {(\cite{heimSemanticsDefiniteIndefinite1982}, p.~99, ex.~12)\\
+		He likes a cat_i and she hates a cat_j. \hfill (*\(i=j\)}\label{ex:indef-and-indef}
+\end{exe}
+
+The indices \(i\) and \(j\) are not naturally interpretted as identical (though incidental coreference may be possible). Heim identifies existential necessarily applying above the entire utterance, thereby requiring the Novelty Condition---``an indefinite NP must not have the same referential index as any NP to its left'' (p.~100) or \(i \not\in \operatorname{Dom}(F)\) (p.~202)---to outlaw the *\(i = j\) reading. Now, Heim identifies this high closure on the basis of identifying the whole phrase as a single nuclear scope; this does not strike me as necessary, or even particularly likely---in fact, \citet[p.~9, ex.~13]{diesingIndefinites1992} claims nuclear scope is essentially VP---if (\ref{ex:indef-and-indef}) features two distinct nuclear scopes with two distinct existential closures, it is not strictly necessary that \(i \neq j\), you just get essentially \((\exists x \phi) \land (\exists x \psi)\).\footnote{While \((\exists x \phi) \land (\exists x \psi)\) is classically equivalent to \((\exists x \phi) \land (\exists y \psi)\), the analogous formulas \(\exists x ; \phi ; \exists x ; \psi\) and \(\exists x ; \phi ; \exists y ; \psi\) are formally distinct in DPL: they certainly have the same satisfaction sets/truth-conditions, but the production set of the latter has the potential to bind free occurances of \(y\) to come while the former, in a sense, further loses reference to that \(x\) which satisfies \(\phi\).} A more striking example is (\ref{ex:rumor-and}):
+
+\begin{exe}
+	\ex {John overheard the rumor that Mary likes a cat_i and hates a cat_j.\footnote{For the sake of exposition, we take that \textit{like} and \textit{hate} are contradictory states. Examples should be workable with, e.g., strict temporal sequencing of events that would make this a more proper contradiction.}}\label{ex:rumor-and}
+\end{exe}
+
+Recall above with (\ref{ex:rumor-indef}) that these kinds of \textit{rumor}-sentences do not permit QR and so strongly suggest existential closure at a higher, dominating level to get \textit{de re} readings. (\ref{ex:rumor-and}) too has \textit{de re} readings, particularly it allows both cats to be read \textit{de re} with wide scope (in fact, it receives all \textit{a priori} possible configurations of \textit{de re}/\textit{de dicto} for each cat). This more strongly indicates the importance of the Novelty Condition: should \(i = j\), we get essentially the DPL-formula
+\[\iota r ; \exists x ; \text{rumor}(\text{cat}\,x ; \text{like}(M,x) ; \text{cat}\,x ; \text{hate}(M,x))(r) ; \text{heard}(J,r).\]
+This, of course, requires Mary to have contradictory opinions about a given cat (or a rumor thereof anyhow) which is clearly not an available reading of (\ref{ex:rumor-and}) (excepting again incidental coreference).
+
+On the other hand, should the second indefinite carry some form of Novelty Condition presupposition (say, \(\lambda g.x \not\in \dom(g)\)), \(i = j\) results in undefinedness and thus *\(i = j\) is unacceptable, as expected.
+
+\subsubsection{Implications for Assignment Functions}\label{sec:partial-vacuity}
+We have so far seen that even DPL requires existential closure, which itself requires index-novelty presuppositions. The present issue then is how to account for index-novelty in DPL. Following Heim, this should look something like
+
+\begin{exe}
+	\ex {\textbf{Index-Novelty:} \(\nu u \coloneqq \lambda g . u \not\in \dom(g)\)}
+\end{exe}
+
+However, this doesn't make much sense in G\&S's basic system as they find assignment functions \(g \in G\) to be well-defined \(g : \Sigma \to D\), where \(\Sigma\) is the set of variables/indices and \(D\) is the set/domain of individuals. In fact, any semblance of index-novelty presuppositions seem defunct if we require the relation between indices and individuals to be defined for every index. For this reason, I allow assignment functions \(g : \Sigma \to D\) to also be partial. We then get
+
+\begin{exe}
+	\ex {Given a partial assignment function \(g : \Sigma \to D\), the \textit{domain of definition} is \(\dom(g) \coloneqq \{u \in \Sigma \mid \exists \mathfrak{x} \in D : g(u) = \mathfrak{x}\}\).}
+\end{exe}
+
+An alternative method to tracking index-novelty might be assignment to empty individuals \(g : \Sigma \to D \cup \{\varepsilon\}\)\footnote{Leaving as a separate question whether or not \(\varepsilon\) should formally be an individual \(\varepsilon \in D\).} such that any \(\varepsilon\) induces undefinedness in any predicate \(R \varepsilon\), etc. However, this seems to me a mere further stipulation whereas partial functions naturally induce the desired effects: If \(x \not\in \dom(g)\) (i.e. \(g(x)\) is undefined), then \(h \in \llbracket R x \rrbracket(g) \equiv g = h \land \langle g(x) \rangle \in F(R)\) for any (unary) predicate \(R\); this is immediately undefined by virtue of containing \(g(x)\) which is itself undefined.
+
+Meanwhile, Heim's Familiarity Condition \(i \in \operatorname{Dom}(F)\) (i.e. \(i \in \dom(g)\) presently) is a completely vacuous presupposition given the above---it is an immediate effect of partial functions made to accomodate the Novelty Condition.
+
+\subsection{Interim Summary}
+We have seen a number of results forcing us to subtly revise G\&S's DPL: \S\ref{sec:presupposition} showed that update-interpretation \(\llbracket \phi \rrbracket : G \to \mathcal{P}(G)\) should be partial to presuppositions to induce undefinedness; \S\ref{sec:closure-indefinites} demonstrated and immediate application of presuppositions and their further implications for the theory. \S\ref{sec:existential-closure} showed that, on account of indefinites' exceptional scope-taking capabilities, even DPL requires rules of existential closure, even with Quantifier Raising. On the basis of conjoined indefinites also taking exceptional scope, \S\ref{sec:index-novelty} showed that existential closure itself requires further index-novelty presuppositions. Thus, with \S\ref{sec:partial-vacuity}, DPL should admit partial assignment functions to account for such index-novelty; these partial functions then immediately make Familiarity Condition presuppositions completely vacuous by virtue of the partial function mediating the relationship between indices and the entities involved in predication.
+
+
+
+
+
+
+
+
+
+
+
+
+
+\clearpage
+
 \section{Introduction}
 We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:tc}).\footnote{This essay is part of an ongoing senior thesis, the latest version available at \url{https://github.com/vellomaki/senior-thesis}. My immense thanks to Jess H.K. Law for advising and steering me in this process.} Since \citet{milsarkExistentialSentencesEnglish1974}, there has been substantial development in their exploration (see \cite{mcnallyExistential2011} for a some 120 citation bibliography).
 
