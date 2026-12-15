@@ -147,7 +147,6 @@ Finally, and important to the analysis, I consider (what I believe to be) novel 
 
 \S\ref{sec:formalism} bootsraps the key aspects of the formal theory, \S\ref{sec:tc-novelty} addresses TCs' anti-definiteness effect, \S\ref{sec:trcs} then illustrates TRCs' anti-indefiniteness, \S\ref{sec:details-of-dpl} covers the details of the formal theory and argues for the key points covered in \S\ref{sec:formalism}. Finally, \S\ref{sec:mysteries} mentions a few last points of future interest.
 
-
 \section{Bootstrapping Formalism}\label{sec:formalism}
 I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL). Since I wish to establish how the formalism works in each case, I will preface with its introduction; details and reasoning can be found in \S\ref{sec:details-of-dpl}. This said, much of the argument can be made without reference to formalism.\footnote{Of course, arguments without formalisms is mere gesturing; formalisms without arguments are impenetrable to understand. Thus, I present both a formalized and informal argument.}
 
@@ -158,35 +157,44 @@ We thus naturally get index-novelty (\S\ref{sec:index-novelty}) and uniqueness (
 
 \begin{exe}
 	\ex {\(\nu x \coloneqq \lambda g . x \not\in \dom g\)}
-	\ex {Given a DPL-formula \(\phi \in \Phi\), \(1_x\phi \coloneqq \lambda g . |\{h(x) \mid h \in \phi(g)\}| = 1\)}
+	\ex {Given a DPL-formula \(\phi \in \Phi\), \(1_x\phi \coloneqq \lambda g . |\{h(x) \mid h \in \llbracket\phi\rrbracket(g)\}| = 1\)}
 \end{exe}
 
 Finally, I assume existential closure (\S\ref{sec:existential-closure}) in the manner of \citet{heimSemanticsDefiniteIndefinite1982, diesingIndefinites1992} and I assume indefinites' novelty presupposition is carried by this closing existential \(\exists x_{\nu x}\) while definites are generally deictic.
 
 
 \section{TCs, Novelty, and Anti-Definiteness}\label{sec:tc-novelty}
-To briefly recount, TCs are anti-definite in the sense that they exclude many definite and universal determiners while permitting many indefinite determiners. While accounts of these facts are about as wide-spread as theories of syntax-semantics, I will adopt some key points from \citet{mcnallySemanticsEnglishExistential1997}\footnote{This is a slightly updated version of her \citeyear{mcnallyInterpretationEnglishExistential1992} dissertation (\cite{mcnallyInterpretationEnglishExistential1992}).}, especially her consideration of TC-novelty and variable introduction.
+To briefly recount, TCs are anti-definite in the sense that they exclude many definite and universal determiners while permitting many indefinite determiners. While accounts of these facts are about as wide-spread as theories of syntax-semantics, I will adopt some key points from \citet{mcnallySemanticsEnglishExistential1997}\footnote{This is a slightly updated version of her \citeyear{mcnallyInterpretationEnglishExistential1992} dissertation (\cite{mcnallyInterpretationEnglishExistential1992}).}, especially her consideration of TC-novelty.
 
 \begin{exe}
 	\ex {There is a/some/*the/*that/*every cat at the door.}
 	\ex {There are two/most/many/few/*all students in this class.}
 \end{exe}
 
-Our account of the definite-indefinite contrast above will be essentially that of \citet{mcnallySemanticsEnglishExistential1997} (among others) that TCs have a novelty condition which conflicts with the familiarity requirements of definites while being perfectly compatible with the novelty of indefinites (see \cite{heimSemanticsDefiniteIndefinite1982} for discussion of novelty and familiarity). Specifically, again following McNally and Heim, I take up an index-based novelty filter/test to the effect of (\ref{rl:tc-novelty}).
+Our account of the definite-indefinite contrast above will be essentially that of \citet{mcnallySemanticsEnglishExistential1997} (among others) that TCs have a novelty condition which conflicts with the familiarity requirements of definites while being perfectly compatible with the novelty of indefinites (cf. \S\ref{sec:index-novelty}, \S\ref{sec:definites}, \cite{heimSemanticsDefiniteIndefinite1982}). Specifically, again following McNally and Heim, I take up an index-based novelty filter/test to the effect of (\ref{rl:tc-novelty}).
 
 \begin{exe}
 	\ex {\textit{TC-Novelty:} The index \(i\) of the postcopula DP position must not be part of the contextual domain of discourse \(D(c)\): \(i \not\in D(c)\).}\label{rl:tc-novelty}
 \end{exe}
 
-This directly corresponds to the conjunct \(i \not\in \dom \alpha\) of \(\nu i\) (the rest being effectively assignment-identity between input and output). Also, this rather directly relates to \citet[p.~100]{heimSemanticsDefiniteIndefinite1982}'s Novelty Condition on indefinites that the index of an indefinite must be ``novel'' (not on any DP to its left) on the basis of data like (\ref{ex:indef-novelty}). Thus, TCs naturally permit indefinites.
+This directly corresponds to to \(\nu i\), itself directly \citet[p.~100]{heimSemanticsDefiniteIndefinite1982}'s Novelty Condition on indefinites (\S\ref{sec:index-novelty}) that the index of an indefinite must be ``novel'' (not on any DP to its left). Thus, TCs naturally permit indefinites.
 
+I interpret indefinites as essentially Heim: they themselves are mere indices but get existentially closed (presumably at VP, cf. \cite{diesingIndefinites1992}) with an index-novelty presupposition. As for the TC-novelty constraint (which I place on \textit{there} for concreteness, cf. McNally), it clearly should be no later than \(\exists x\)---one of \(\top_{\nu x} ; \exists x\), \(\exists x_{\nu x}\), or \((\exists x ; \phi)_{\nu x}\) will do. I will go with the final as it seems to be the appropriate result of a compositional semantics (though I do not work out a complete compositional semantics in the present paper).
+
+An example of the assignment update-process for a TC is given below and in Figure~\ref{fig:tc}.%
+\footnote{Notes on the diagram: The reverse order \(\nu x \cdot \exists x\) would also suffice, see below about the ordering with definites. I use fraktur characters \(\mathfrak{x}, \mathfrak{y}, \mathfrak{z}, \ldots \in D\) etc. to indicate entities. I use \(\varnothing\) to indicate \(g \in \mathcal{G}\) failing the given test. \(g\) without a mapping superscript for a given index \(v\) may be assumed to be undefined for \(v\). Further, see \S\ref{sec:partial-vacuity} for why \(g\) fails the rightmost update in Figure~\ref{fig:tc}; I will hereafter ignore such trivial \(g\) from demonstrations.}
 \begin{exe}
-	\ex {A cat_i is in the garden. John likes the cat_i, and Mary hates a cat_j.\\
-		(*i=j)\hfill(Adapted from \cite[p.~101, ex.~13]{heimSemanticsDefiniteIndefinite1982})}\label{ex:indef-novelty}
+	\ex {\begin{xlist}
+			\ex {[_{\text{IP}} there_u
+			[_{\text{I'}} I
+				[_{\text{VP}} \(\exists u\)
+					[_{\text{VP}}
+								[_{\text{vP}}
+										[_{\text{vP}} be [_{\text{DP}} a cat_u]]
+										[_{\text{PP}} here]]]]]]}
+			\ex {\((\exists u ; \text{cat}\, u; \text{here}\,u)_{\nu u}\)}
+		\end{xlist}}
 \end{exe}
-
-I will actually follow the traditional interpretation of indefinites in DPL as \(\exists u\). Not to get into waffling, but we can consider this to mean indefinites don't formally care about getting a novel index, just that whatever may be at that index doesn't matter.\footnote{This is a non-issue if one adopts \(\nu x = \exists x\); see \S\ref{sec:details-of-dpl}.} An example of the assignment update-process for a TC is given in Figure~\ref{fig:tc}.\footnote{Notes on the diagram: The reverse order \(\nu x \cdot \exists x\) would also suffice, see below about the ordering with definites. I use fraktur characters \(\mathfrak{x}, \mathfrak{y}, \mathfrak{z}, \ldots \in D\) etc. to indicate entities. I use \(\varnothing\) to indicate \(g \in \mathcal{G}\) failing the given test. \(g\) without a mapping superscript for a given index \(v\) may be assumed to be undefined for \(v\). Further, see \S\ref{sec:partial-vacuity} for why \(g\) fails the rightmost update in Figure~\ref{fig:tc}; I will hereafter ignore such trivial \(g\) from demonstrations.}
-
 
 \begin{figure}[ht]
 	\centering
@@ -707,7 +715,7 @@ What is more intriguing is that (\ref{ex:bishop}) and (\ref{ex:sage-plant}) are 
 Despite this, for the sake of exposition, I do wrap the pragmatic unacceptability of non-unique definites into a presupposition, note that this also entails definites presuppose their own content, which is desired:
 
 \begin{exe}
-	\ex {\(1_u\phi \coloneqq \lambda g . |\{h(u) \mid h \in \phi(g)\}| = 1\)}
+	\ex {Given a DPl-formula \(\phi \in \Phi\), \(1_u\phi \coloneqq \lambda g . |\{h(u) \mid h \in \llbracket\phi\rrbracket(g)\}| = 1\)}
 \end{exe}
 
 The relation (\ref{ex:bishop}-\ref{ex:sage-plant}) to TRCs and TCs in general is a point of future study, such may be leveraged into explanations of exceptions to the anti-indefiniteness (cf. \cite{grosuAmountRelatives2017}) and anti-definiteness effects (cf. \cite{abbottDefinitenessExistentials1997}).
