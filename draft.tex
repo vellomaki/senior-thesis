@@ -222,7 +222,7 @@ An example of the assignment update-process for a TC is given below and in Figur
 								[_{\text{vP}}
 										[_{\text{vP}} be [_{\text{DP}} a cat_u]]
 										[_{\text{PP}} here]]]]]]}
-			\ex {\((\exists u ; \text{cat}\, u; \text{here}\,u)_{\nu u}\)}
+			\ex {\((\exists u_{\nu u} ; \text{cat}\, u; \text{here}\,u)_{\nu u}\)}
 			\ex {\textit{Model:} \(\text{cat} \cap \text{here} = \{\mathfrak{x}\}\)}
 		\end{xlist}}
 \end{exe}
@@ -245,7 +245,7 @@ An example of the assignment update-process for a TC is given below and in Figur
 		\node (sort-y) at (3,0) {\(\varnothing\)};
 		%
 		\draw[->] (input) edge node[pos=.5,below] {\(\nu u\)} (input-novelty)%
-		(input-novelty) edge (exists-x) edge node[pos=.5,below] {\(\exists u\)} (exists-y)%
+		(input-novelty) edge (exists-x) edge node[pos=.5,below] {\(\exists u_{\nu u}\)} (exists-y)%
 		(exists-x) edge (sort-x)%
 		(exists-y) edge node[pos=.5,below] {\(\begin{matrix}\text{cat}\,u;\\\text{here}\,u\end{matrix}\)} (sort-y);
 	\end{tikzpicture}
@@ -280,7 +280,7 @@ An example demonstration of this is given below. Note in (\ref{ex:sem:uniqueness
 \end{exe}
 
 \subsection{Discourse Introduction and the Function of TCs}\label{sec:discourse-introduction}
-I wish to not-so-briefly remark on the discourse introduction properties of TCs; though with exception to a final piece of evidence, its frankly derivative of much of the literature. First, the astute reader following along with their own judgements will observe that TCs are generally stunted and formal expressions. However, they need not be; in fact, they are at their most natural when introducing what I think are indices to the discourse. Under the context (\ref{context:catless-garden}), (\ref{ex:introducing-cat}) is completely unremarkable and properly introduce the cat (or at least its existence), cf. (\ref{ex:introducing-indef}) which seems slightly degraded.
+I wish to not-so-briefly remark on the discourse introduction properties of TCs; though its frankly derivative of much of the literature. First, the astute reader following along with their own judgements will observe that TCs are generally stunted and formal expressions. However, they need not be; in fact, they are at their most natural when introducing what I think are indices to the discourse. Under the context (\ref{context:catless-garden}), (\ref{ex:introducing-cat}) is completely unremarkable and properly introduce the cat (or at least its existence), cf. (\ref{ex:introducing-indef}) which seems slightly degraded.
 
 \begin{exe}
 	\ex[] {\textit{Context: We are in the garden and neither of us are aware of any cats being in the garden. I spot a cat.}}\label{context:catless-garden}
@@ -295,18 +295,24 @@ Of course, any claim of discourse introduction seems open to counterexamples via
 	\ex {\(\lnot \exists x . \text{sound}\,x\)}
 \end{exe}
 
-Finally, adapting a recent experience of mine: I have just arrived home and spot a car I don't recognize in the driveway. It wasn't there when I left, but my dad has been home all day so he should know. (A) I walk inside, where my dad presumably isn't thinking about cars parked outside, and ask (\ref{ex:car:there}); (\ref{ex:car:question}) is odd. Or, (B) before I get inside, my dad comes out to the trash, which happens to be right next to the driveway, suddenly I can only ask (\ref{ex:car:question}) and not (\ref{ex:car:there}).\footnote{Actually, I was \textit{planning} to ask my dad these questions. And, on second judgement, the unacceptability of (\ref{ex:car:question}) in (A) is not very strong; but the judgements were very strong in the moment.}
-
-\begin{exe}
-	\ex {Who's car is there in the driveway? (\ok A, *B)}\label{ex:car:there}
-	\ex {Who's car is in the driveway? (??A, \ok B)}\label{ex:car:question}
-\end{exe}
-
-We see here the direct influence of changing salience, with no change to actual knowledge, completely shifting acceptability of TCs. This is cleanly analyzed assuming index-novelty of TCs: In (A), the car \(\mathfrak{C}\) is in common knowledge \(g^{* \,\mapsto\,\mathfrak{C}}\), but not the common ground; in particular, my dad has no reason to believe I know about \(\mathfrak{C}\) and I have no reason to believe \(\mathfrak{C}\) is in his domain of salient entities.\footnote{The precise handling of this requires an understanding of how context and knowledge interacts with assignment functions---an issue well beyond the present scope. For the time, we will model this as an ambiguous mapping \(g^{*\,\mapsto\,\mathfrak{C}}\) such that \textit{some} \(v\) refers to \(\mathfrak{C}\), but it is unknown which one. This is the philosophy of the argument.}
-
-If we take the TC question to involve introducing a discourse referent as by \(\exists u_{\nu u}; \text{car}\,u\) and my dad's domain does not involve any cars, then he will find no appropriate assignment function. This obviously fails Gricean Relevance and thus he populates the domain with known cars in the driveway and the TC provides an index \g{u,C}. The familiarity of the definite possessive in (\ref{ex:car:there}) will be supported by the TC's novelty in the manner of TRCs (see the following section). Finally, the mere marginality of (\ref{ex:car:question}) in (A) suggests the indexation involved in \textit{wh}-questions might help support the definite possessive's familiarity, though the sheer contrast of especially (\ref{ex:car:there}) between (A) and (B) is the important data of the present argument.
-
-Meanwhile, in (B), the salience of \(\mathfrak{C}\) being right next to both me and my dad would place it in the common ground \(g^{v\,\mapsto\,\mathfrak{C}}\). Thus, (\ref{ex:car:there}) fails novelty in the same manner that an indefinite would be odd in (B), and familiarity in (\ref{ex:car:question}) is well-supported.
+%Finally, adapting a recent experience of mine: I have just arrived home and spot a car I don't recognize in the driveway. It wasn't there when I left, but my dad has been home all day so he should know. (A) I walk inside, where my dad presumably isn't thinking about cars parked outside, and ask (\ref{ex:car:there}); (\ref{ex:car:question}) is odd. Or, (B) before I get inside, my dad comes out to the trash, which happens to be right next to the driveway, suddenly I can only ask (\ref{ex:car:question}) and not (\ref{ex:car:there}).\footnote{Actually, I was \textit{planning} to ask my dad these questions. And, on second judgement, the unacceptability of (\ref{ex:car:question}) in (A) is not very strong; but the judgements were very strong in the moment.}
+%
+%\begin{exe}
+%	\ex {Who's car is there in the driveway? (\ok A, *B)}\label{ex:car:there}
+%	\ex {Who's car is in the driveway? (??A, \ok B)}\label{ex:car:question}
+%\end{exe}
+%
+%We see here the direct influence of changing salience, with no change to actual knowledge, completely shifting acceptability of TCs. This is cleanly analyzed assuming index-novelty of TCs: In (A), the car \(\mathfrak{C}\) is in common knowledge \(g^{* \,\mapsto\,\mathfrak{C}}\), but not the common ground; in particular, my dad has no reason to believe I know about \(\mathfrak{C}\) and I have no reason to believe \(\mathfrak{C}\) is in his domain of salient entities.\footnote{The precise handling of this requires an understanding of how context and knowledge interacts with assignment functions---an issue well beyond the present scope. For the time, we will model this as an ambiguous mapping \(g^{*\,\mapsto\,\mathfrak{C}}\) such that \textit{some} \(v\) refers to \(\mathfrak{C}\), but it is unknown which one. This is the philosophy of the argument.}
+%
+%Questions have a few different interpretations, one that will suffice presently is ``the set of true answers''---essentially that they are predicates on individuals. It is then clear that (\ref{ex:car:there}) interpreted in DPL is basically (\ref{ex:sem:tc-question}), the effect from the question is merely presupposed definedness of \(x\) the owner.
+%
+%\begin{exe}
+%	\ex {\((\exists u ; \text{car}\, u ; \textsc{poss}(x)(u) ; \text{in-the-driveway}\, u)_{\nu u}\)}\label{ex:sem:tc-question}
+%\end{exe}
+%
+%If my dad's domain does not involve any cars, then he will find no appropriate assignment function. This obviously fails Gricean Relevance and thus he populates the domain with known cars in the driveway and the TC provides an index \g{u,C}.
+%
+%Meanwhile, in (B), the salience of \(\mathfrak{C}\) being right next to both me and my dad would place it in the common ground \g{u,C}. I assume that some independent rule such as Maximize Presupposition Thus, (\ref{ex:car:there}) fails novelty in the same manner that an indefinite would be odd in (B), and familiarity in (\ref{ex:car:question}) is well-supported.
 
 \subsubsection{Challenges by Abbott}\label{sec:abbott}
 We should be somewhat careful as to whether TCs themselves (i.e. \textit{there}, \textit{be}, or a combination) induce any introduction or if it's simply the well-licensed indefinite. However, playing agnostic to any entity introduction, we see below that index-novelty is maintained in those selectively felicitous definites.
