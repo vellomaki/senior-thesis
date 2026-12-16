@@ -8,6 +8,7 @@
 \WarningFilter{biblatex}{Patching footnotes failed}
 \usepackage[
 style=authoryear,
+date=year,
 natbib,
 doi=false,
 isbn=false,
@@ -47,6 +48,7 @@ eprint=false
 \usetikzlibrary{positioning}
 \usetikzlibrary{calc}
 \usetikzlibrary{graphs}
+\usetikzlibrary{matrix}
 
 \usepackage{amsthm}
 \newtheorem{theorem}{Theorem}
@@ -65,6 +67,34 @@ eprint=false
 \usetikzlibrary{tikzmark}
 
 \usepackage[normalem]{ulem} % \sout strikethrough text
+
+
+% Adapted from https://tex.stackexchange.com/a/135899/258167
+% \g{u,x;v,y} -> \(g^{\substack{u \mapsto \mathfrak{x}\\ v \mapsto \mathfrak{y}}}\)
+\usepackage{xparse}
+\ExplSyntaxOn
+\NewDocumentCommand{\g}{ m }
+ {
+   \ensuremath{g^{\substack{\__vello_assignment:n { #1 }}}}
+ }
+
+\seq_new:N \l__vello_assignment_seq
+\seq_new:N \l__vello_mapsto_seq
+\tl_new:N \l__vello_fraktur_tl
+\cs_new_protected:Npn \__vello_assignment:n #1
+ {
+  \seq_set_split:Nnn \l__vello_assignment_seq { ; } { #1 }
+  \seq_set_map:NNn \l__vello_assignment_seq \l__vello_assignment_seq 
+    {
+      \seq_set_split:Nnn \l__vello_mapsto_seq { , } { ##1 }
+      \seq_pop_right:NN \l__vello_mapsto_seq \l__vello_fraktur_tl
+      \seq_put_right:Nn \l__vello_mapsto_seq { \mathfrak{\tl_use:N \l__vello_fraktur_tl} }
+      \seq_use:Nn \l__vello_mapsto_seq { \mapsto }
+    }
+  \seq_use:Nn \l__vello_assignment_seq { \\ }
+}
+\ExplSyntaxOff
+
 
 \usepackage{gb4e}
 
@@ -88,7 +118,7 @@ We consider expletive \textit{there} contexts (hereafter TCs) such as (\ref{ex:t
 		\null\hfill(\cite[ch.~1, ex.~12a]{milsarkExistentialSentencesEnglish1974})}\label{ex:tc}
 \end{exe}
 
-\begin{figure}[htb]
+\begin{figure}[hbt]
 	\centering
 	\begin{forest}
 		[IP
@@ -117,7 +147,7 @@ While the present essay does make some limited claims on TCs with respect to nov
 		\null\hfill(\cite[ex.~10a]{carlsonAmountRelatives1977})}\label{ex:trc}
 \end{exe}
 
-Even more narrowly, for reasons of space and time, we will only concern ourselves at present with TRCs' anti-indefiniteness effect:\footnote{In fact, the discussion is focused on specifically definite-indefinite contrasts with other determiners left out for space.} simply put, definite \textit{the} (\ref{ex:trc}) and even universal \textit{every} (\ref{ex:det:universal}) but not indefinite \textit{a} (\ref{ex:det:indefinite}) determiners may cooccur with TRCs (and several other determiners in both camps beyond the present scope). Of course, such a restriction is simply not seen in ordinary restrictive relative clauses (\ref{ex:det:rrc}).
+Even more narrowly, for reasons of space and time, we will only concern ourselves at present with TRCs' anti-indefiniteness effect and more so definite-indefinite contrasts: simply put, definite \textit{the} (\ref{ex:trc}) and even universal \textit{every} (\ref{ex:det:universal}) but not indefinite \textit{a} (\ref{ex:det:indefinite}) determiners may cooccur with TRCs (and several other determiners in both camps beyond the present scope). Of course, such a restriction is simply not seen in ordinary restrictive relative clauses (\ref{ex:det:rrc}).
 
 \begin{exe}
 	\ex[] {Every lion there is eats meat.\hfill(\cite[ex.~10e]{carlsonAmountRelatives1977})}\label{ex:det:universal}
@@ -128,7 +158,7 @@ Even more narrowly, for reasons of space and time, we will only concern ourselve
 This anti-indefiniteness is particularly striking against the well-known (anti-)definiteness effect of TCs: indefinite \textit{a} (\ref{ex:tc}) but not/rarely definite \textit{the} (\ref{ex:de}) may occur in TCs.
 
 \begin{exe}
-	\ex[*] {There will be the duck roasted on Arbor Day.\footnote{Ignoring for the time so-called list readings.}\\
+	\ex[*] {There will be the duck roasted on Arbor Day.\footnote{Ignoring for the time so-called list readings. Cf. \citet{abbottDefinitenessExistentials1997}}\\
 		\null\hfill(\cite[ch.~1, ex.~12b]{milsarkExistentialSentencesEnglish1974})}\label{ex:de}
 \end{exe}
 
@@ -138,121 +168,87 @@ My central claim is as (\ref{claim:central}). Meanwhile, definites and universal
 	\ex {\textbf{Central Claim:} TRCs' anti-indefiniteness is a product of conflicting novelty requirements between the head determiner and the TC.}\label{claim:central}
 \end{exe}
 
-Finally, and important to the analysis, I consider (what I believe to be) novel evidence with regards to the extent of novelty and familiarity: (\ref{ex:det-projection}) is unacceptable when the cat in question would be completely novel. This will motivate particular definitions for familiarity and novelty of definites and TCs respectively. Specifically, I claim TCs exhibit index-novelty\footnote{I understand the literature to typically consider ``(discourse) referent'' to mean ``variable'' or ``index'' (such that the \(x\) of \(\exists x \phi\) is a ``referent''). I find this terminology strange and inviting confusion so avoid it in preference for ``variable'' and ``index.'' Likewise, I unambiguously say that that entity involved with a ``referent'' is the ``referred entity'' and similar periphrastics, or sometimes just ``entity.''} in the sense of \citet{heimSemanticsDefiniteIndefinite1982} while definites' familiarity considers (merely) actual entities (coupled with a uniqueness check).
+% TODO:
+Finally, and important to the analysis, I consider (what I believe to be) novel evidence with regards to the extent of novelty and familiarity: (\ref{ex:det-projection}) is unacceptable when the cat in question would be completely novel. While TCs exhibit index-novelty\footnote{I understand the literature to typically consider ``(discourse) referent'' to mean ``variable'' or ``index'' (such that the \(x\) of \(\exists x \phi\) is a ``referent''). I find this terminology strange and inviting confusion so avoid it in preference for ``variable'' and ``index.'' Likewise, I unambiguously say that that entity involved with a ``referent'' is the ``referred entity'' and similar periphrastics, or sometimes just ``entity.''} with existential force, in the sense of \citet{heimSemanticsDefiniteIndefinite1982}, definite TRCs particularly do not project existential force
 
 \begin{exe}
 	\ex[\#] {The cat there is here has a hat.}\label{ex:det-projection}
 \end{exe}
 
+\S\ref{sec:formalism} bootsraps the key aspects of the formal theory, \S\ref{sec:tc-novelty} addresses TCs' anti-definiteness effect, \S\ref{sec:trcs} then illustrates TRCs' anti-indefiniteness, \S\ref{sec:details-of-dpl} covers the details of the formal theory and argues for the key points covered in \S\ref{sec:formalism}. Finally, \S\ref{sec:mysteries} mentions a few last points of future interest.
 
-\section{Formalism}\label{sec:formalism}
-I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL). Since I wish to establish how the formalism works in each case, I will preface with its introduction; waffling about its details can be found in \S\ref{sec:wafflings}. This said, much of the argument can be made without reference to formalism.\footnote{Of course, arguments without formalisms is mere gesturing; formalisms without arguments are impenetrable to understand. Thus, I present both a formalized and informal argument.}
-
-\subsection{Preliminaries}
-\citet{mcnallySemanticsEnglishExistential1997} presents a dynamic semantics of TCs whereby discourse referent/variable introduction is closer to a presupposition. She analyzes the core assertion of TCs to be that a property \(be_{exist}\) of the postcopular DP (i.e. \textit{cat} in the running examples) is that it has a nonempty extension. Of course, this is the case if and only if there exists a referent \(y\) such that \(y\) is in said extension. Then, she argues, novelty is provided by \textit{there} in the form \(y \not\in D(c)\) where \(D(c)\) is the domain of entities in the context.
-
-While I do not at this time wish to adopt McNally's entire analysis, I will run with a few points:
-\begin{enumerate}[label=(\roman*)]
-	\item TCs introduce an index to the contextual domain of discourse \(D(c)\)
-	\item TCs minimally entail \(\exists x \in D(c) \cup \{x\} [X(x) \land P(x)]\) where \(X\) is the interpretation of the coda (e.g. \textit{in the garden}) and \(P\) is the interpretation of the nominal restriction (e.g. \textit{cat}).
-	\item Novelty is understood as the condition \(x \not\in D(c)\).
-\end{enumerate}
-
-To my knowledge, the syntactic-semantic analysis of relative clauses is a bit of an open problem with regards to whether or not the head noun should reconstruct into the RC (see, e.g., \cite{bhattRaisingAnalysisRelative2002, cinqueSyntaxRelativeClauses2020} for discussion). For simplicity and concreteness, I will assume reconstruction, though the semantics should be workable for a variety of non-reconstructive analyses.
+\section{Bootstrapping Formalism}\label{sec:formalism}
+I will present an analysis making use of dynamic semantics along the lines of \citet{groenendijkDynamicPredicateLogic1991}'s Dynamic Predicate Logic (DPL). Since I wish to establish how the formalism works in each case, I will preface with its introduction; details and reasoning can be found in \S\ref{sec:details-of-dpl}. This said, much of the argument can be made without reference to formalism.\footnote{Of course, arguments without formalisms is mere gesturing; formalisms without arguments are impenetrable to understand. Thus, I present both a formalized and informal argument.}
 
 \subsection{Dynamic Predicate Logic}
-I largely follow the dynamic predicate logic (DPL) of \citet{groenendijkDynamicPredicateLogic1991} (henceforth G\&S). In the goal of brevity and readability, I will identify a predicate \(R\) with its interpretation \(F(R)\); likewise \(F(t) = t\) for constants \(t\). I will further abbreviate \(\langle \llbracket t \rrbracket_g \rangle = \llbracket t \rrbracket_g\). Finally, I often skip over a number of obvious steps in derivations and omit a great many brackets and parentheses.
+I largely follow the dynamic predicate logic (DPL) of \citet{groenendijkDynamicPredicateLogic1991} (henceforth G\&S). In the goal of brevity and readability, I generally ellide bracketing, identify predicates with their extensions, and skip steps all where obvious. Though I make a few departures: formula interpretation is cast as a partial, multivalued function \(\llbracket \phi \rrbracket : G \to \mathcal{P}(G)\) to permit presuppositional undefinedness where \(\llbracket \phi_\psi \rrbracket : \{g \in G \mid \psi(g)\} \to \mathcal{P}(G)\) is a presupposition (\S\ref{sec:presupposition}). Assignment functions may be partial (\S\ref{sec:partial-vacuity}) \(g : \Sigma \to D\) with \(x \in \Sigma\) possibly undefined (\(\Sigma\) being the set of variables/indices, \(D\) the set of entities): \(x \not\in \dom(g) = \{u \in \Sigma \mid \exists \mathfrak{x} \in D : g(u) = \mathfrak{x}\}\).\footnote{Throughout, Fraktur font denotes formal individuals \(\mathfrak{x}, \mathfrak{y}, \mathfrak{z} \in D\)---those are `x', `y', `z'.} This has a number of interesting effects, namely index-familiarity \(x \in \dom(g)\) is redundant and we should redefine \(h \in \llbracket\exists x\rrbracket(g)\) to ensure \(x \in \dom(h)\).
 
-Let us define images and pre-images as usual: given a (possibly partial) function \(f : X \to Y\) (treating \(f\) as the underlying relation \(xfy\) on \(X\) and \(Y\) here), the \textit{image} of a set \(A \subseteq X\) under \(f\) is
-\[f(A) \coloneqq \{y | \exists x \in X . xfy\},\]
-meanwhile, the \textit{pre-image}\footnote{Note that \(f^{-1}\) is not formally the inverse as pre-images can be defined for any function whereas the inverse is only well-defined for bijective (i.e. one-to-one) functions.} of \(B \subseteq Y\) by \(f\) is
-\[f^{-1}(B) \coloneqq \{x | \exists y \in B . xfy\}.\]
-The \textit{range} of \(f\) is \(f(X)\) and the \textit{domain} of \(f\) is \(\dom(f) \coloneqq f^{-1}(Y)\)
-
-A substantial departure from G\&S is that I allow assignment functions to be partial such that \(g : \Sigma \to D\) may be undefined for some variable \(x \in \Sigma\) (\(\Sigma\) being the set of variables/indices, \(D\) the set of entities). This is equivalent to saying \(x \not\in \dom(g)\). See \S\ref{sec:wafflings} for more.
-
-Finally, I define the novelty \(\nu x\) and familiarity \(! x\) predicate-tests:
+We thus naturally get index-novelty (\S\ref{sec:index-novelty}) and uniqueness (\ref{sec:definites}) presuppositions:
 
 \begin{exe}
-	\ex {\(\alpha\llbracket\nu x\rrbracket\beta \operatorname{iff} (\forall y . y \in \dom \alpha \to \alpha(y) = \beta(y)) \land x \not\in \dom \alpha\) \\
-		(\(\alpha\) does not assign a value to \(x\))\footnote{I am ignoring very important contributions from the coda (\textit{viz.} \cite{zucchiIngredientsDefinitenessDefiniteness1995}) for space and because it is slightly outside the immediate scope.}}
-	\ex {\(\alpha\llbracket! x\rrbracket\beta \operatorname{iff} \alpha = \beta \land \beta(x) \in \alpha(\Sigma \setminus \{x\})\)\\
-		(the entity \(\beta(x)\) is referred to by some other variable \(y \neq x\))}
+	\ex {\(\nu x \coloneqq \lambda g . x \not\in \dom g\)}
+	\ex {Given predicate \(R\), \(1_x^y R \coloneqq \lambda g . |\{h(x) \mid h \in \llbracket \exists y ; y = x ; R v\rrbracket\}| = 1\)}
+	\ex {\(\llbracket y = x \rrbracket(g) = \{h | h = g \land h(y) = h(x)\}\)}
 \end{exe}
 
-I will note that these are traditionally presuppositions inducing undefinedness when not satisfied. To my understanding, the difference between presuppositional undefinedness and truth-conditional falsity is hazy in DPL: Truth in DPL is defined with respect to assignment functions so that \(g \models \phi\) if and only if there is a ``continuation'' \(h\) with \(g \llbracket\phi\rrbracket h\). Given an input \(g\), if failure of \(\nu x\) or \(!x\) in \(\phi\) induces some flavor of undefinedness then it can certainly be said that there is no such continuation \(h\). Therefore, \(g \not\models \phi\). So ``undefinedness'' is functionally equivalent to ``falsity.'' See \S\ref{sec:wafflings} for more.
+Finally, I assume existential closure (\S\ref{sec:existential-closure}) in the manner of \citet{heimSemanticsDefiniteIndefinite1982, diesingIndefinites1992} and I assume indefinites' novelty presupposition is carried by this closing existential \(\exists x_{\nu x}\) while definites are generally deictic.
 
 
 \section{TCs, Novelty, and Anti-Definiteness}\label{sec:tc-novelty}
-To briefly recount, TCs are anti-definite in the sense that they exclude many definite and universal determiners while permitting many indefinite determiners. While accounts of these facts are about as wide-spread as theories of syntax-semantics, I will adopt some key points from \citet{mcnallySemanticsEnglishExistential1997}\footnote{This is a slightly updated version of her \citeyear{mcnallyInterpretationEnglishExistential1992} dissertation (\cite{mcnallyInterpretationEnglishExistential1992}).}, especially her consideration of TC-novelty and variable introduction.
+To briefly recount, TCs are anti-definite in the sense that they exclude many definite and universal determiners while permitting many indefinite determiners. While accounts of these facts are about as wide-spread as theories of syntax-semantics, I will adopt some key points from \citet{mcnallySemanticsEnglishExistential1997}\footnote{This is a slightly updated version of her \citeyear{mcnallyInterpretationEnglishExistential1992} dissertation (\cite{mcnallyInterpretationEnglishExistential1992}).}, especially her consideration of TC-novelty.
 
 \begin{exe}
 	\ex {There is a/some/*the/*that/*every cat at the door.}
 	\ex {There are two/most/many/few/*all students in this class.}
 \end{exe}
 
-Our account of the definite-indefinite contrast above will be essentially that of \citet{mcnallySemanticsEnglishExistential1997} (among others) that TCs have a novelty condition which conflicts with the familiarity requirements of definites while being perfectly compatible with the novelty of indefinites (see \cite{heimSemanticsDefiniteIndefinite1982} for discussion of novelty and familiarity). Specifically, again following McNally and Heim, I take up an index-based novelty filter/test to the effect of (\ref{rl:tc-novelty}).
+Our account of the definite-indefinite contrast above will be essentially that of \citet{mcnallySemanticsEnglishExistential1997} (among others) that TCs have a novelty condition which conflicts with the familiarity requirements of definites while being perfectly compatible with the novelty of indefinites (cf. \S\ref{sec:index-novelty}, \S\ref{sec:definites}, \cite{heimSemanticsDefiniteIndefinite1982}). Specifically, again following McNally and Heim, I take up an index-based novelty filter/test to the effect of (\ref{rl:tc-novelty}).
 
 \begin{exe}
 	\ex {\textit{TC-Novelty:} The index \(i\) of the postcopula DP position must not be part of the contextual domain of discourse \(D(c)\): \(i \not\in D(c)\).}\label{rl:tc-novelty}
 \end{exe}
 
-This directly corresponds to the conjunct \(i \not\in \dom \alpha\) of \(\nu i\) (the rest being effectively assignment-identity between input and output). Also, this rather directly relates to \citet[p.~100]{heimSemanticsDefiniteIndefinite1982}'s Novelty Condition on indefinites that the index of an indefinite must be ``novel'' (not on any DP to its left) on the basis of data like (\ref{ex:indef-novelty}). Thus, TCs naturally permit indefinites.
+This directly corresponds to to \(\nu i\), itself directly \citet[p.~100]{heimSemanticsDefiniteIndefinite1982}'s Novelty Condition on indefinites (\S\ref{sec:index-novelty}) that the index of an indefinite must be ``novel'' (not on any DP to its left). Thus, TCs naturally permit indefinites.
 
+I interpret indefinites as essentially Heim: they themselves are mere indices but get existentially closed (presumably at VP, cf. \cite{diesingIndefinites1992}) with an index-novelty presupposition. As for the TC-novelty constraint (which I place on \textit{there} for concreteness, cf. McNally), it clearly should be no later than \(\exists x\)---one of \(\top_{\nu x} ; \exists x\), \(\exists x_{\nu x}\), or \((\exists x ; \phi)_{\nu x}\) will do. I will go with the final as it seems to be the appropriate result of a compositional semantics (though I do not work out a complete compositional semantics in the present paper).
+
+An example of the assignment update-process for a TC is given below and in Figure~\ref{fig:tc}.%
+\footnote{Notes on the diagram: Each arrow indicates passing through the noted arrow with non-empty sets expanded (cf. the output of \(\exists u\)). \(\varnothing\) indicates no true output, i.e., the input yields falsity. \# indicates failed presuppositions. \(g\) without a mapping superscript for a given index \(v\) may be assumed to be undefined for \(v\).}
 \begin{exe}
-	\ex {A cat_i is in the garden. John likes the cat_i, and Mary hates a cat_j.\\
-		(*i=j)\hfill(Adapted from \cite[p.~101, ex.~13]{heimSemanticsDefiniteIndefinite1982})}\label{ex:indef-novelty}
+	\ex {\begin{xlist}
+			\ex {[_{\text{IP}} there_u
+			[_{\text{I'}} I
+				[_{\text{VP}} \(\exists u\)
+					[_{\text{VP}}
+								[_{\text{vP}}
+										[_{\text{vP}} be [_{\text{DP}} a cat_u]]
+										[_{\text{PP}} here]]]]]]}
+			\ex {\((\exists u_{\nu u} ; \text{cat}\, u; \text{here}\,u)_{\nu u}\)}
+			\ex {\textit{Model:} \(\text{cat} \cap \text{here} = \{\mathfrak{x}\}\)}
+		\end{xlist}}
 \end{exe}
 
-I will actually follow the traditional interpretation of indefinites in DPL as \(\exists u\). Not to get into waffling, but we can consider this to mean indefinites don't formally care about getting a novel index, just that whatever may be at that index doesn't matter.\footnote{This is a non-issue if one adopts \(\nu x = \exists x\); see \S\ref{sec:wafflings}.} An example of the assignment update-process for a TC is given in Figure~\ref{fig:tc}.\footnote{Notes on the diagram: The reverse order \(\nu x \cdot \exists x\) would also suffice, see below about the ordering with definites. I use fraktur characters \(\mathfrak{x}, \mathfrak{y}, \mathfrak{z}, \ldots \in D\) etc. to indicate entities. I use \(\varnothing\) to indicate \(g \in \mathcal{G}\) failing the given test. \(g\) without a mapping superscript for a given index \(v\) may be assumed to be undefined for \(v\). Further, see \S\ref{sec:assignments} for why \(g\) fails the rightmost update in Figure~\ref{fig:tc}; I will hereafter ignore such trivial \(g\) from demonstrations.}
-
-
-\begin{figure}[ht]
+\begin{figure}[htb]
 	\centering
-	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node (input-u) at (0,-1.5) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		%\node (input-u-abs) at (1,0) {\(\varnothing\)};
-		%\draw[->] (input-u) --  (input-u-abs);
+	\begin{tikzpicture}[every node/.style={anchor=west}, xscale=2, yscale=.5]
+		\node (input-u) at (0,-2) {\g{u,x}};
+		\node (input-u-hash) at (1,-2) {\#};
+		\draw[->] (input-u) edge node[pos=.5,above] {\(\nu u\)} (input-u-hash);
 
-		\node (input) at (0,-2.5) {\(g\)};
-		\node (input-label) at (0,-4) {Input \(g \in \mathcal{G}\)};
-
-		\node (input-novel) at (1,-1) {\(g\)};
-		\node (X) at (1,-2) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		\node (Y) at (1,-3){\(g^{u\,\mapsto\,\mathfrak{y}}\)};
-		\draw[->] (input) -- (input-novel);
-		\draw[->] (input) -- (X);
-		\draw[->] (input) -- (Y);
-		\node (novel) at (1,-4) {\(\exists u\)};
-
-		\draw[->] (input-u) -- (input-novel);
-		\draw[->] (input-u) -- (X);
-		\draw[->] (input-u) -- (Y);
-
-		\node (input-exist) at (2,0) {\(g\)};
-		\node (EX) at (2,-1) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		\node (EY) at (2,-2) {\(g^{u\,\mapsto\,\mathfrak{y}}\)};
-		\node (E-abs) at (2,-3) {\(\varnothing\) \rlap{(\(g(u)\) defined)}};
-		\draw[->] (input-novel) -- (EX);
-		\draw[->] (input-novel) -- (EY);
-		\draw[->] (input-novel) -- (input-exist);
-		\draw[->] (X) -- (E-abs);
-		\draw[->] (Y) -- (E-abs);
-		%\draw[->] (X) -- (EX);
-		%\draw[->] (X) -- (EY);
-		%\draw[->] (X) -- (input-exist);
-		%\draw[->] (Y) -- (EX);
-		%\draw[->] (Y) -- (EY);
-		%\draw[->] (Y) -- (input-exist);
-		\node (exist) at (2,-4) {\(\nu u\)};
-
-		\node (input-abs) at (3,0) {\(\varnothing\) \rlap{(\(g(u)\) undefined; see \S\ref{sec:assignments})}};
-		\node (A-abs) at (3,-1) {\(\varnothing\) \rlap{(\(g(u)\) not a cat here)}};
-		\node (B'') at (3, -2) {\(g^{u\,\mapsto\,\mathfrak{y}}\)};
-		\draw[->] (input-exist) -- (input-abs);
-		\draw[->] (EX) -- (A-abs);
-		\draw[->] (EY) -- (B'');
-		\node at (3,-4) {\(\text{cat}\,u \cdot \text{here}\, u\)};
+		\node (input) at (0,.5) {\(g\)};
+		%
+		\node (input-novelty) at (1,.5) {\(g\)};
+		%
+		\node (exists-x) at (2,1) {\g{u,x}};
+		\node (exists-y) at (2,0) {\g{u,y}};
+		%
+		\node (sort-x) at (3,1) {\g{u,x}};
+		\node (sort-y) at (3,0) {\(\varnothing\)};
+		%
+		\draw[->] (input) edge node[pos=.5,below] {\(\nu u\)} (input-novelty)%
+		(input-novelty) edge (exists-x) edge node[pos=.5,below] {\(\exists u_{\nu u}\)} (exists-y)%
+		(exists-x) edge (sort-x)%
+		(exists-y) edge node[pos=.5,below] {\(\begin{matrix}\text{cat}\,u;\\\text{here}\,u\end{matrix}\)} (sort-y);
 	\end{tikzpicture}
 	\caption{There is a cat here.}
 	\label{fig:tc}
@@ -261,47 +257,36 @@ I will actually follow the traditional interpretation of indefinites in DPL as \
 
 % Note that the logic goes: (i) Definites are familiar/anti-novel. (ii) Indefinites are novel/anti-familiar. (iii) Definites and indefinites are identical except with respect to novelty/familiarity. (iv) Indefinites, but not definites, are allowed in construction \(R\). (v) Thus, \(R\) conflicts with the familiarity of definites. (vi) Therefore, \(R\) is anti-familiar. (vii) Novelty is at least as strong a condition as anti-familiarity. (viii) \textit{Ceteris paribus}, a stronger condition is more falsifiable. (ix) Metatheoretically, \textit{ceteris paribus}, more falsifiable theories are preferable. (x) Hence, the stronger of two conditions is prefered. (xi) This means (vii) entails that novelty is prefered over anti-familiarity. (xii) Then, we strengthen (vi) to the statement that \(R\) is novel. (xiii) That is, it is a valid rule of inference that, if construction \(R\) allows indefinites but not definites, then \(R\) is novel. (xiv) TCs allow indefinites but not definites, therefore TCs are novel by (xiii).
 
-Meanwhile, again with Heim, definites have a familiarity condition. This minimally entails (\ref{rl:index-familiartiy}) (I show in \S\ref{sec:assignments} this is actually vacuous at the level of property interpretation and thus take up a different understanding of familiarity). Thus, TCs cannot (generally) take definite DPs. Ergo, the anti-definiteness effect observed.
+Meanwhile, again with Heim, definites have a familiarity condition. This minimally entails (\ref{rl:index-familiartiy}) (I show in \S\ref{sec:partial-vacuity} this is actually vacuous at the level of property interpretation and thus take up a different understanding of familiarity). Thus, TCs cannot (generally) take definite DPs. Ergo, the anti-definiteness effect observed.
 
 \begin{exe}
 	\ex {\textit{Index-Familiarity:} The index \(i\) of a definite DP must be part of the contextual domain of discourse \(D(c)\): \(i \in D(c)\).}\label{rl:index-familiartiy}
 \end{exe}
 
-An example demonstration of this is given in Figure~\ref{fig:tc-def}. A snag here is that we need the order \(\nu x \cdot \text{cat},x\) due to how \(\nu\) interacts with definedness constraints inherent to properties (\S\ref{sec:assignments}), but the logic outlined for outlawing definites in TCs requires \(\nu x\) no earlier than \(!x\), otherwise definite TCs are effectively equivalent to anaphoric definites.\footnote{This may alternatively be broachable with a thorough compositional analysis allowing the intersection of \(\nu x\) and \(!x\).} This may be desirable on account of select felicitous definite TCs (see \S\ref{sec:abbott}). Regardless, such unexpected ordering will not be an issue with the main point of TRCs.
-
-\begin{figure}[htb]
-	\centering
-	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node (no-else-input) at (0,2) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		\node (no-else-familiar) at (1,2) {\(\varnothing\) \rlap{(\(\lnot \exists v \neq u . g(v) = g(u)\))}};
-		\draw[->] (no-else-input) -- (no-else-familiar);
-
-		\node (unfamiliar-input) at (0,1) {\(g^{v\,\mapsto\,\mathfrak{x}}\)};
-		\node (unfamiliar-familiar) at (1,1) {\(\varnothing\) \rlap{(\(g(u)\) undefined)}};
-		\draw[->] (unfamiliar-input) -- (unfamiliar-familiar);
-
-		\node (input) at (0,0) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
-		\node (familiar) at (1,0) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
-		\node (novel) at (2,0) {\(\varnothing\) \rlap{(\(g(u)\) defined)}};
-		\draw[->] (input) -- (familiar);
-		\draw[->] (familiar) -- (novel);
-
-		\node (label-input) at (0, -1) {Input \(g \in \mathcal{G}\)};
-		\node (label-familiar) at (1, -1) {\(! u\)};
-		\node (label-novel) at (2, -1) {\(\nu u\)};
-	\end{tikzpicture}
-
-	\caption{*There is the cat here.}
-	\label{fig:tc-def}
-\end{figure}
-
-
-\subsection{Discourse Introduction and the Function of TCs}\label{sec:discourse-introduction}
-I wish to not-so-briefly remark on the discourse introduction properties of TCs; though with exception to a final piece of evidence, its frankly derivative of much of the literature. First, the astute reader following along with their own judgements will observe that TCs are generally stunted and formal expressions. However, they need not be; in fact, they are at their most natural when introducing what I think are indices to the discourse. Under the context (\ref{context:catless-garden}), (\ref{ex:introducing-cat}) is completely unremarkable and properly introduce the cat (or at least its existence).
+An example demonstration of this is given below. Note in (\ref{ex:sem:uniqueness}) that \(g[v]h\) means \(h(u) = g(u)\), so the occurance of \(h(u)\) in (\ref{ex:sem:uniqueness}) projects a presupposition of the definedness of \(u\) to the definite's input. Since TC-novelty \(\nu u\) is computed just before the definite, all \(G\) fail: \g{u,z} for some \(\mathfrak{z} \in D\) fails \(\nu u\) and \(g\) (undefined on \(u\)) fails \(h(u)\) in (\ref{ex:sem:uniqueness}).
 
 \begin{exe}
-	\ex {\textit{Context: We are in the garden and neither of us are aware of any cats being in the garden. I spot a cat.}}\label{context:catless-garden}
-	\ex {There's a cat here in the garden.}\label{ex:introducing-cat}
+	\ex {\begin{xlist}
+			\ex {[_{\text{IP}} there_u
+			[_{\text{I'}} I
+				[_{\text{VP}}
+						[_{\text{vP}}
+								[_{\text{vP}} be [_{\text{DP}} the cat_u]]
+								[_{\text{PP}} here]]]]]}
+			\ex {\((\text{cat}\, u_{1_u^v \text{cat}}; \text{here}\,u)_{\nu u}\)}
+			\ex {\(1_u^v \text{cat} = \lambda g . |\{h(u) \mid h \in \llbracket \exists v ; v = u ; \text{cat}\,v\rrbracket(g)\}| = 1\)}
+			\ex {\(\llbracket \exists v ; v = u ; \text{cat}\,v \rrbracket(g) = \{h \mid g[v]h \land h(v) = h(u) \land h(v) \in \text{cat}\}\)}\label{ex:sem:uniqueness}
+			%\ex {\textit{Model:} \(F(\text{cat}) \cap F(\text{here}) = \{\mathfrak{x}\}\)}
+		\end{xlist}}
+\end{exe}
+
+\subsection{Discourse Introduction and the Function of TCs}\label{sec:discourse-introduction}
+I wish to not-so-briefly remark on the discourse introduction properties of TCs; though its frankly derivative of much of the literature. First, the astute reader following along with their own judgements will observe that TCs are generally stunted and formal expressions. However, they need not be; in fact, they are at their most natural when introducing what I think are indices to the discourse. Under the context (\ref{context:catless-garden}), (\ref{ex:introducing-cat}) is completely unremarkable and properly introduce the cat (or at least its existence), cf. (\ref{ex:introducing-indef}) which seems slightly degraded.
+
+\begin{exe}
+	\ex[] {\textit{Context: We are in the garden and neither of us are aware of any cats being in the garden. I spot a cat.}}\label{context:catless-garden}
+	\ex[] {There is a cat here in the garden.}\label{ex:introducing-cat}
+	\ex[?] {A cat is here in the garden.}\label{ex:introducing-indef}
 \end{exe}
 
 Of course, any claim of discourse introduction seems open to counterexamples via. negation as (\ref{ex:neg}). However, this merely suggests that any introduction shouldn't take quantificational scope (\cite[p.~107]{mcnallyInterpretationEnglishExistential1992}). Indeed, mere low-scope introduction implies we are negating that introduction.
@@ -311,16 +296,24 @@ Of course, any claim of discourse introduction seems open to counterexamples via
 	\ex {\(\lnot \exists x . \text{sound}\,x\)}
 \end{exe}
 
-Finally, adapting a recent experience of mine: I have just arrived home and spot a car I don't recognize in the driveway. It wasn't there when I left, but my dad has been home all day so he should know. (A) I walk inside, where my dad presumably isn't thinking about cars parked outside, and ask (\ref{ex:car:there}); (\ref{ex:car:question}) is odd. Or, (B) before I get inside, my dad comes out to the trash, which happens to be right next to the driveway, suddenly I can only ask (\ref{ex:car:question}) and not (\ref{ex:car:there}).\footnote{Actually, I was \textit{planning} to ask my dad these questions. And, on second judgement, the unacceptability of (\ref{ex:car:question}) in (B) is not very strong; but the judgements were very strong in the moment.}
-
-\begin{exe}
-	\ex {Who's car is there in the driveway? (\ok A, *B)}\label{ex:car:there}
-	\ex {Who's car is in the driveway? (??B, \ok A)}\label{ex:car:question}
-\end{exe}
-
-We see here the direct influence of changing salience, with no change to actual knowledge, completely shifting acceptability of TCs. This is cleanly analyzed assuming index-novelty of TCs: In (A), the car \(\mathfrak{C}\) is in common knowledge \(g^{* \,\mapsto\,\mathfrak{C}}\), but not the common ground; in particular, there is no discourse indexical assigned to \(\mathfrak{C}\).\footnote{The precise handling of this requires an understanding of how context and knowledge interacts with assignment functions---an issue well beyond the present scope. For the time, we will model this as an ambiguous mapping \(g^{*\,\mapsto\,\mathfrak{C}}\) such that \textit{some} \(v\) refers to \(\mathfrak{C}\), but it is unknown which one. This is the philosophy of the argument.} The TC of (\ref{ex:car:there}) properly provides an index \(g^{*\,\mapsto\,\mathfrak{C}, u\,\mapsto\,\mathfrak{C}}\) which passes novelty and anaphoric reference to \(\mathfrak{C}\) is supported. However, the definiteness associated with the possessive in (\ref{ex:car:question}) seems to have difficulty in providing such a novel index. Do note that the familiarity of the definite possessive of (\ref{ex:car:there}) will be supported by the TC's novelty in the manner of TRCs (see the following section). Finally, the mere marginality of (\ref{ex:car:question}) in (B) suggests the indexation involved in \textit{wh}-questions might help support the definite possessive's familiarity, though the sheer contrast of especially (\ref{ex:car:there}) between (A) and (B) is the important data of the present argument.
-
-Meanwhile, in (B), the salience of \(\mathfrak{C}\) being right next to both me and my dad would place it in the common ground with an indexical \(g^{v\,\mapsto\,\mathfrak{C}}\). Thus, (\ref{ex:car:there}) fails novelty and familiarity in (\ref{ex:car:question}) is well-supported.
+%Finally, adapting a recent experience of mine: I have just arrived home and spot a car I don't recognize in the driveway. It wasn't there when I left, but my dad has been home all day so he should know. (A) I walk inside, where my dad presumably isn't thinking about cars parked outside, and ask (\ref{ex:car:there}); (\ref{ex:car:question}) is odd. Or, (B) before I get inside, my dad comes out to the trash, which happens to be right next to the driveway, suddenly I can only ask (\ref{ex:car:question}) and not (\ref{ex:car:there}).\footnote{Actually, I was \textit{planning} to ask my dad these questions. And, on second judgement, the unacceptability of (\ref{ex:car:question}) in (A) is not very strong; but the judgements were very strong in the moment.}
+%
+%\begin{exe}
+%	\ex {Who's car is there in the driveway? (\ok A, *B)}\label{ex:car:there}
+%	\ex {Who's car is in the driveway? (??A, \ok B)}\label{ex:car:question}
+%\end{exe}
+%
+%We see here the direct influence of changing salience, with no change to actual knowledge, completely shifting acceptability of TCs. This is cleanly analyzed assuming index-novelty of TCs: In (A), the car \(\mathfrak{C}\) is in common knowledge \(g^{* \,\mapsto\,\mathfrak{C}}\), but not the common ground; in particular, my dad has no reason to believe I know about \(\mathfrak{C}\) and I have no reason to believe \(\mathfrak{C}\) is in his domain of salient entities.\footnote{The precise handling of this requires an understanding of how context and knowledge interacts with assignment functions---an issue well beyond the present scope. For the time, we will model this as an ambiguous mapping \(g^{*\,\mapsto\,\mathfrak{C}}\) such that \textit{some} \(v\) refers to \(\mathfrak{C}\), but it is unknown which one. This is the philosophy of the argument.}
+%
+%Questions have a few different interpretations, one that will suffice presently is ``the set of true answers''---essentially that they are predicates on individuals. It is then clear that (\ref{ex:car:there}) interpreted in DPL is basically (\ref{ex:sem:tc-question}), the effect from the question is merely presupposed definedness of \(x\) the owner.
+%
+%\begin{exe}
+%	\ex {\((\exists u ; \text{car}\, u ; \textsc{poss}(x)(u) ; \text{in-the-driveway}\, u)_{\nu u}\)}\label{ex:sem:tc-question}
+%\end{exe}
+%
+%If my dad's domain does not involve any cars, then he will find no appropriate assignment function. This obviously fails Gricean Relevance and thus he populates the domain with known cars in the driveway and the TC provides an index \g{u,C}.
+%
+%Meanwhile, in (B), the salience of \(\mathfrak{C}\) being right next to both me and my dad would place it in the common ground \g{u,C}. I assume that some independent rule such as Maximize Presupposition Thus, (\ref{ex:car:there}) fails novelty in the same manner that an indefinite would be odd in (B), and familiarity in (\ref{ex:car:question}) is well-supported.
 
 \subsubsection{Challenges by Abbott}\label{sec:abbott}
 We should be somewhat careful as to whether TCs themselves (i.e. \textit{there}, \textit{be}, or a combination) induce any introduction or if it's simply the well-licensed indefinite. However, playing agnostic to any entity introduction, we see below that index-novelty is maintained in those selectively felicitous definites.
@@ -339,67 +332,13 @@ Rather strongly challenging the idea that the \textit{only} function of TCs is e
 		KC: That's true---there is that.\hfill(attr. overheard conversation)}
 \end{exe}
 
-These strongly indicate that TCs cannot categorically assert (even just hearer-) novelty of the referred entity/situation. However, I do not think they pose a problem for index-novelty: in each case the TC seems to ``take up'' the entity for discussion. Care must be taken with deictics and pronouns, themselves being inherently familiar indices; I will posit that we equate the index of the anaphor with that supplied by the TC \textit{but only through their referred entities}. Thus, the variable involved is new, even while the entity is old. Such is demonstrated in Figure~\ref{fig:felicitous-def-tc}.
-
-\begin{figure}[htb]
-	\centering
-	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node (no-alt-input) at (0,1) {\(g\)};
-		\node (no-alt-NX) at (1,1) {\(g^{u\,\mapsto\,\mathfrak{x}}\)};
-		\node (no-alt-FX) at (2,1) {\(\varnothing\)};
-		\draw[->] (no-alt-input) -- (no-alt-NX);
-		\draw[->] (no-alt-NX) -- (no-alt-FX);
-
-		\node (input) at (0,-1) {\(g^{v\,\mapsto\,\mathfrak{x}}\)};
-
-		\node (Ng) at (1,0) {\(g^{v\,\mapsto\,\mathfrak{x}}\)};
-		\node (NY) at (1,-1) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{y}}}\)};
-		\node (NX) at (1,-2) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
-
-		\node (Fg) at (2,0) {\(\varnothing\)};
-		\node (FY) at (2,-1) {\(\varnothing\)};
-		\node (FX) at (2,-2) {\(g^{\substack{v\,\mapsto\,\mathfrak{x}\\u\,\mapsto\,\mathfrak{x}}}\)};
-
-		\draw[->] (input) -- (Ng);
-		\draw[->] (input) -- (NX);
-		\draw[->] (input) -- (NY);
-		\draw[->] (Ng) -- (Fg);
-		\draw[->] (NX) -- (FX);
-		\draw[->] (NY) -- (FY);
-
-		\node (label-input) at (0,-3) {Input};
-		\node (label-novelty) at (1,-3) {\(\nu u\)};
-		\node (label-familiarity) at (2,-3) {\(!u\)};
-	\end{tikzpicture}
-	\caption{Assignment flow of felicitous definite TCs}
-	\label{fig:felicitous-def-tc}
-\end{figure}
-
-
-\subsection{The Role of \textit{There}}% TODO: unnecessary
-Let me round off by suggesting we wrap novelty into \textit{there} as suggested by McNally: Beyond copulative expletive \textit{there} sentences, verbal expletive \textit{there} sentences disallow definites and seem to have a novelty effect as they allow indefinites but not definties (\cite{milsarkExistentialSentencesEnglish1974}). Moreover, the first class \textit{arrive}, \textit{exists}, \textit{begin}, etc. are rather directly presenting the new DP into the discourse; but even stationary verbals \textit{stood}, \textit{hang}, etc. have a very ``stage presentation'' air about them. See too how the final remark of (\ref{ex:thereless-existential-be}) along with (\ref{ex:creature}) and (\ref{ex:let-it-be}) arguably contain that \textit{be} of compulative TCs but are without \textit{there} and seem to permit definites and pronouns. This is all expected if \textit{there} carries TC novelty.
-
-\begin{exe}
-	\ex {\begin{xlist}
-			\ex {There is a/*the man at the door.}
-			\ex {There arrived a/*the man at the door.}
-			\ex {There stood a/*the man at the door.}
-			\ex {There walked a/*the man to the door.}
-		\end{xlist}}
-	\ex {A: Apparently they found a new ruined-city, do you know it? \\
-		B: I know of it, but I don't know it. \\
-		A: What do you know of it? \\
-		B: Mostly that it is.}\label{ex:thereless-existential-be}
-	\ex {I don't know man, the creature just is.}\label{ex:creature}
-	\ex {Let it be.}\label{ex:let-it-be}
-\end{exe}
-
+These strongly indicate that TCs cannot categorically assert (even just hearer-) novelty of the referred entity/situation. And I do think they pose an issue for the precise analysis given here. However, I do not think they meaningfully oppose the central tenets---that of the interactions of TC-novelty and definite familiarity. Rather I think they point to a more pragmatic story of TC-novelty than the semantically presuppositional one used here (cf. \cite{zucchiIngredientsDefinitenessDefiniteness1995}), and possibly specifically a topicalizing one. Then, the presuppositional handling of pragmatic TC-novelty presented aligns with the presuppositional allowance of uniqueness I address in \S\ref{sec:definites}.
 
 \subsection{Recap}
 We saw that TCs along with indefinites carry an index-novelty condition (\(i \not\in \dom g\)) along the lines of \citet{heimSemanticsDefiniteIndefinite1982, mcnallyInterpretationEnglishExistential1992}. As by \citet{abbottDefinitenessExistentials1997}, any novelty of TCs should \textit{not} be understood in terms of referred-entity novelty. Meanwhile, definites carry some kind of familiarity condition. If familiarity at least entails index-familiarity (\(i \in \dom g\)), then we have a natural account for why indefinites but not definites are permitted in TCs.
 
 
-\section{TRCs, Familiarity, and Anti-Indefiniteness}
+\section{TRCs, Familiarity, and Anti-Indefiniteness}\label{sec:trcs}
 We saw above that index-novelty in TCs induced anti-definiteness. \textit{Ceteris paribus}, we expect a relative clause formed out of a TC (i.e. those TRCs) to also exhibit anti-definiteness. However, this is exactly opposite the facts. In fact, we will see that TRCs \textit{cannot} introduce novel discourse entities.
 %On the inverse, if TRCs carry familiarity, they should be outlawed by contexts of indefiniteness, however again, we see (\ref{ex:tc-trc}) may accept TRCs when they themselves are embedded in other TCs (see below for stronger context).
 
@@ -410,80 +349,42 @@ We saw above that index-novelty in TCs induced anti-definiteness. \textit{Ceteri
 
 Do we simply abandon familiarity and novelty? I claim no, and rather point out that index-novelty creates a grey-zone as to entity-novelty/familiarity. Let us explore more carefully what is going on by following the development of discourse and knowledge in context in the following sections.
 
-\subsection{Prelude}
-One may note that Heim shifts definites' commonly attested uniqueness (\(\forall y . P(y) \to y=x\)) to familiarity on point that uniqueness is not actually necessary for definites: in the context of being surrounded by our cats, so long as there is a uniquely ``salient'', ``most likely'', or ``relevant'' (or something along that sense) cat, definites may be produced (see \S\ref{sec:entity-familiarity} about apparent uniqueness after familiarity):
+The central tenet is that, much like Heim's ``wine glass,'' the head of a TRC is anaphoric but now to the index supplied by the TRC.
 
 \begin{exe}
-	\ex {The cat has a hat.}\footnote{It is in fact a leaf.}
+	\ex {(\cite{heimSemanticsDefiniteIndefinite1982}, p.~28, ex.~28b)
+		A wine glass^i broke last night. The wine glass_i that broke last night had been very expensive.}
 \end{exe}
 
 \subsection{Introductory TRCs}\label{sec:as-mentioned}
-We pointed out above that TCs introduce indices. Let us return to the garden. Should I (but not you) spot an orange cat with a hat \(\mathfrak{C}\) in the otherwise uninhabited garden I may completely inoccuous remark (\ref{ex:unremarkable}). However, (\ref{ex:blue:intro}) would be a presently strange utterance. What is interesting for the present purposes is that the TRC (\ref{ex:blue:intro}) is unacceptable as an out-of-the-blue statement; such is illustrated in Figure~\ref{fig:blue:intro}.\footnote{Note there cannot be a prior reference to \(\mathfrak{C}\) (*\(g^{v\,\mapsto\,\mathfrak{C}}\)) as \(\mathfrak{C}\) is completely unknown.} It seems the familiarity of definites is not observed thereby leading to unacceptability. Note too that if \(\mathfrak{C}\) becomes salient and enters the common ground, say by jumping on your sweater, (\ref{ex:blue:intro}) is still unacceptable, now by TC index-novelty in the manner of the (B) context of the `unknown car' example above.
+Let us return to the seemingly cat-less garden. Should I (but not you) spot an orange cat with a hat \(\mathfrak{C}\) in the otherwise uninhabited garden I may completely inoccuous remark (\ref{ex:unremarkable}). However, (\ref{ex:blue:intro}) would be a presently strange utterance. What is interesting for the present purposes is that the TRC (\ref{ex:blue:intro}) is unacceptable as an out-of-the-blue statement. It seems the familiarity of definites is not observed thereby leading to unacceptability. More precisely, the TRC involves a presupposition (\ref{ex:presup-exist}) of the existence of a garden-cat. If the domain of individuals \(D\) contains no such cat, there can be no acceptable assignment function (which are necessarily to \(D\)). This is clearly a failure of Gricean Relevance thus requiring accomodation in the lack of a known, non-salient garden cat.
 
 \begin{exe}
 	\ex {There's a cat here in the garden.}\label{ex:unremarkable}
-	\ex {The cat there is in the garden has a hat.}\label{ex:blue:intro}
+	\ex {The cat_u there_u is in the garden has a hat.
+		\begin{xlist}
+			\ex {\((\text{cat}_u)_{1_u^v R_u \cap \text{cat}} ; \text{hat}\,v\)\footnote{(\ref{ex:blue:intro}) may or may not assert that something is in the garden, the important part is that we presuppose such. The indexation here gives me a headache. I need to look more at the presuppositional vs. assertive status of restrictive relative clauses as well as their relation to compositionality in DPL.}}
+			\ex {\(1_u^v R_u \cap \text{cat} = \lambda g . |\{h(u) \mid h \in \llbracket \exists v ; v=u ; R_u v ; \text{cat}\,v\rrbracket(g)\}| = 1\)}
+			\ex {\(R_u = \lambda v . (\exists u ; \text{cat}\,u; \text{garden}\, u)_{\nu u}\)\footnote{This is intentionally left without reference to the input \(v\).}}\label{ex:presup-exist}
+		\end{xlist}
+	}\label{ex:blue:intro}
 \end{exe}
 
-\begin{figure}[htb]
-	\centering
-	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node at (0,0) (input) {\(g\)};
-		\node at (1,0) (novel) {\(g^{u\,\mapsto\,\mathfrak{C}}\)};
-		\node at (2,0) (garden-cat) {\(g^{u\,\mapsto\,\mathfrak{C}}\)};
-		\node at (3,0) (familiar) {\(\varnothing\)};
-		\node[anchor=west] at (familiar.east) (familiar-expl) {\(\lnot \exists v \neq u . g(v) = g(u)\)};
-		\node at (0,-1) (label-input) {Input};
-		\node at (1,-1) (label-novel) {\(\nu u\)};
-		\node at (2,-1) (label-cat) {\(\text{garden}\,u \cdot \text{cat}\,u\)};
-		\node at (3,-1) (label-familiar) {\(!u\)};
-		\draw[->] (input) -- (novel);
-		\draw[->] (novel) -- (garden-cat);
-		\draw[->] (garden-cat) -- (familiar);
-	\end{tikzpicture}
-	\caption{Failed TRC introduction}
-	\label{fig:blue:intro}
-\end{figure}
+It might be noted that if I had reason to believe you knew of \(\mathfrak{C}\), but you didn't know such of myself (and I knew that) so that \(D\) still was without garden cats, you would be able to recall \(\mathfrak{C}\) in pragmatic accomodation and conclude that that is the cat I'm talking about.
 
 \subsection{Recollective TRCs}\label{sec:recall}
-Let us fix my uttering (\ref{ex:unremarkable}) in the past and skip forward to a context where \(\mathfrak{C}\) is nonsalient and thus without any (particular) index. (\ref{ex:blue:def}) would be an odd utterance presumably by familiarity as there is no (particular) index referring to \(\mathfrak{C}\). However, (\ref{ex:blue:trc}) is perfectly natural.
+Let us fix my uttering (\ref{ex:unremarkable}) in the past and skip forward to a context where \(\mathfrak{C}\) is nonsalient and thus without any (particular) index. (\ref{ex:blue:def}) would be an odd utterance presumably by familiarity as \(mathfrak{C}\) is not in the salient domain \(D\). However, (\ref{ex:blue:trc}) is perfectly natural.
 
 \begin{exe}
 	\ex[?] {The cat in the garden had a hat.}\label{ex:blue:def}
 	\ex[] {The cat there was in the garden had a hat.}\label{ex:blue:trc}
 \end{exe}
 
-Let me highlight this unremarkability: readers following along with theirown judgements may find TRCs to be generally strange---informants repeatedly report they are ``unnatural'', a plain RC without \textit{there} or even just a prepositional phrase (PP) would be better, or simply ``I wouldn't say that.'' Yet here is a context wherein the TRC (\ref{ex:blue:trc}) is substantially more natural than the analogous PP.
+Let me highlight this unremarkability: readers following along with their own judgements may find TRCs to be generally strange---informants repeatedly report they are ``unnatural'', a plain RC without \textit{there} or even just a prepositional phrase (PP) would be better, or simply ``I wouldn't say that.'' Yet here is a context wherein the TRC (\ref{ex:blue:trc}) is substantially more natural than the analogous PP.
 
-Now, the question is, why is (\ref{ex:blue:trc}) better than (\ref{ex:blue:def})? That is, how do TRCs support definites' familiarity? This is where the considerations of dynamic semantics and the development of intra-sentential discourse come into play: I claim that before the utterance of (\ref{ex:blue:trc}), \(\mathfrak{C}\) is truly unfamiliar---the contextually established index for \(\mathfrak{C}\) is not readily available---however \(\mathfrak{C}\) is in the common ground, supported by \textit{some} index by virtue of my earlier remark (\ref{ex:unremarkable}). This non-familiarity passes the novelty conditions of the embedded TC and thus \(\mathfrak{C}\) is introduced to the discourse. Having just been (re-)introduced, \(\mathfrak{C}\) is sufficiently familiar to pass definiteness.
+Now, the question is, why is (\ref{ex:blue:trc}) better than (\ref{ex:blue:def})? That is, how do TRCs support definites' familiarity? This is where the considerations of dynamic semantics and the development of intra-sentential discourse come into play: I claim that before the utterance of (\ref{ex:blue:trc}), \(\mathfrak{C}\) is truly unfamiliar---it's not in \(D\)---however \(\mathfrak{C}\) is in the common ground. This non-familiarity passes the novelty conditions of the embedded TC and thus \(\mathfrak{C}\) is introduced to the discourse. Having just been (re-)introduced, \(\mathfrak{C}\) is sufficiently familiar to pass definiteness.
 
-Such recollective ability of TRCs is illustrated in Figure~\ref{fig:blue:trc}. I assume the definite's contribution occurs after the RC, either in simply the manner of combining RCs with their hosts or perhaps as a postsupposition.
-
-\begin{figure}[htb]
-	\centering
-	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node at (0,0) (input) {\(g^{*\,\mapsto\,\mathfrak{C}}\)};
-		\node at (1,0) (novel) {\(g^{\substack{*\,\mapsto\,\mathfrak{C}\\u\,\mapsto\,\mathfrak{C}}}\)};
-		\node at (2,0) (garden-cat) {\(g^{\substack{*\,\mapsto\,\mathfrak{C}\\u\,\mapsto\,\mathfrak{C}}}\)};
-		\node at (3,0) (familiar) {\(g^{\substack{*\,\mapsto\,\mathfrak{C}\\u\,\mapsto\,\mathfrak{C}}}\)};
-		\node at (0,-1) (label-input) {Input};
-		\node at (1,-1) (label-novel) {\(\nu u\)};
-		\node at (2,-1) (label-cat) {\(\text{garden}\,u \cdot \text{cat}\,u\)};
-		\node at (3,-1) (label-familiar) {\(!u\)};
-		\draw[->] (input) -- (novel);
-		\draw[->] (novel) -- (garden-cat);
-		\draw[->] (garden-cat) -- (familiar);
-	\end{tikzpicture}
-	\caption{TRC Recall}
-	\label{fig:blue:trc}
-\end{figure}
-
-It should be noted that (\ref{ex:blue:trc}) cannot refer to any absolutely novel (i.e. unknown by you) entity\footnote{Well, (\ref{ex:blue:trc})/(\ref{ex:blue:intro}) could be uttered out-of-the-blue but it would require accomadation. Various responses are felicitous: \textit{There was/is a cat in the garden?} or \textit{What cat?}} as seen with (\ref{ex:blue:intro}). This is very odd. For some reason, (\ref{ex:blue:trc}) can support \textit{recalling} an entity, but it can't \textit{introduce} that entity. Whatever novelty/introductory force TRCs have, the definiteness presupposition still projects. If we followed \citet{heimSemanticsDefiniteIndefinite1982}'s account of the index \(i\) either being in the domain \(D(c)\) or not as the novelty-familiarity paradigm, there are three routes: (i) handle TC-novelty and definite-familiarity simultaneously, in which case we have the immediate contradiction which yields TCs' anti-definiteness; (ii) handle novelty before familiarity, in which case we support (\ref{ex:blue:def}) but overgenerate (\ref{ex:blue:intro}); or, (iii) handle familiarity before novelty, which blocks (\ref{ex:blue:intro}) but overly restricts (\ref{ex:blue:trc}). Trying to abadon novelty/familiarity conditions, first note that this drops the explanation for TCs' anti-definiteness, but it also loses any explanations of any of the TRC facts.
-
-I claim that we don't need to go searching in an entirely different realm for accounts of the empirical phenomena; rather, we need a richer notion of familiarity. I will maintain novelty as index-based as well-established by Heim (and others), as we have extended indefinites' novelty to TCs, and I will maintain the above claim that this novelty supports familiarity. This leaves us with a case of overgenerating (\ref{ex:blue:intro}).
-
-My solution is to shift familiarity from indices to entities. Recall from \citet{abbottDefinitenessExistentials1997} that TCs independently can pick up known entities. If definites must (also) be familiar \textit{entities} and not (just) familiar indices, then they should never be able to introduce totally novel entities (without accomadation). Thus is (\ref{ex:blue:intro}) ruled out.
-
+Such recollective import of TRCs is exactly what was considered with pragmatic acommodation briefly remarked at the end of the previous section. In contrast, the non-TRCed definite (\ref{ex:blue:def}) does not so easily support recollective accomodation, presumably due to TRCs having an explicit existential presupposition.
 
 % \subsection{The Extent of Novelty}\label{sec:novelty}
 % Finally, let us return to TRCs embedded in other TCs: Again, let me have remarked (\ref{ex:unremarkable}). Should I go on to spot that orange garden cat \(\mathfrak{C}\) in the office, I might inform you:
@@ -553,7 +454,7 @@ We have seen a number of facts about TCs and TRCs:
 
 \begin{enumerate}[label=(\roman*)]
 	\item Indefinites have a novelty condition.
-	\item Definites have a familiarity condition, rather than the traditional strict uniqueness.
+	\item Definites have a familiarity condition.
 	\item TC-novelty and definite-familiarity are closely related so as to yield TCs' definiteness facts.
 	\item Despite their TC embedded content, TRCs cannot introduce novel entities out-of-the-blue \S\ref{sec:as-mentioned} (\ref{ex:blue:intro}).
 	\item TRCs cannot immediately refer to a salient/indexed entity, indicating TC-novelty is still at issue \S\ref{sec:as-mentioned} (\ref{ex:blue:intro}).
@@ -573,75 +474,178 @@ The leading idea here is that anti-indefiniteness of TRCs is directly handled by
 
 I will conclude with some gritty details of the formalism in the next section before rounding off with some further mysteries.
 
-\section{Wafflings on the Formalism}\label{sec:wafflings}
-\subsection{Assignment Functions}\label{sec:assignments}
-Note that assignment functions are well-defined in \citet{groenendijkDynamicPredicateLogic1991} (G\&L) whereas I allow them to be merely partial, i.e. having being undefined on some \(v \in \Sigma\). This is because index-novelty of \(v\) is defined such \(v\) is not in the domain \(\dom(g)\) of the input \(g\) in systems like Heim's and McNally's. G\&L handle index-novelty in a destructive manner via. random resets \(g[x]h\). Precise formal-theory distinction between partial and well-defined \(g\) comes down to a bunch of waffling as I see it.\footnote{We can also throw into the ring here assignment to empty individuals ``\(v \mapsto \varepsilon\)'' as an alternative to ``\(g(v)\) undefined.'' But then we have to juggle \(\varepsilon\) around in the rest of the logic. Note further we have to distinguish \(\varepsilon\) being a formal entity \(\varepsilon \in D\) vs. merely a possible assignment \(g : \Sigma \to D \cup \{\varepsilon\}\) (\(g\) well-defined).
-
-	We can also consider systems wherein the set of variables over which assignment functions are defined mutates dynamically.} Short of digging into obtusely high levels of formal logic, I don't see how either is completely unworkable---or even much more so than the other.
-
-I mentioned above that novelty and familiarity are traditionally presuppositions inducing undefinedness but that this ultimately is irrelevant to truth in DPL. An edge case is if ``undefinedness'' means some variety of ``\(g\) is catastrophically malformed;'' any sensible interpretation of this should entail something along the lines of ``\(g\) is not an assignment function'' so that the \(\models\) relation (between assignment functions and formulas) is either undefined or outright false for \(g \models \phi\).\footnote{It has been pointed out to me that we should be able to interpret definites ``out-of-the-blue'':
-
-	\begin{exe}
-		\ex {The cat_u has a hat.}
-	\end{exe}
-
-	And some flavor of needing to ensure that \(u\) has been instantiated by \(g\). My understanding is that this is based on the assumption that discourse starts with a ``fresh assignment function'' \(g_0\)---either \(g_{0}\) undefined for all \(\Sigma\), maps all \(\Sigma\) to an empty individual \(\varepsilon\), or is just well-defined but completely random. I think this simply cannot be the case. Perhaps we do literally start with such a \(g_{0}\), but context obviously has to be able to populate certain variables before any interpretation can take place. No utterance exists \textit{tabula rasa} in a void.}
-
-Metatheoretically, following Heimian index-familiarity accounts of definiteness, \(i \in \dom(g)\) is vacuous if \(\dom(g) = \Sigma\) (of course, I argue this is vacuous anyway given treatment of relating variables to properties via assignment functions). Meanwhile, index-novelty as \(g[x]h\) is destructive on the value of \(x\),\footnote{I can neither prove nor disprove such; I am simply not comfortable enough in the metatheoretic philosophy behind DPL. \(\nu\) might be equatable with \(\exists\) in DPL, but one must be careful that Heim's indefinites-facts hold.} which seems to just shift the issue to index assignment; this may be desirable.
-
-\subsection{Vacuity of Index-Familiarity}
-I have repeatedly made mention to the fact that index-familiarity of the form \(i \in \dom g\) is vacuous given variables and predicates being mediated by \(g\). I prove this in the following theorem, but let me first note the definition of a partial function: a \textit{partial function} \(f : X \to Y\) is a relation between \(X\) and \(Y\) such that \(xfy \land xfz \to y = z\). \(f\) is said to \textit{undefined} on \(x \in X\) if and only if \(\lnot \exists y . xfy\). Finally, equality and function application: \(\exists y . xfy \to f(x) = y\) (by definition, this \(y\) is unique).
-
-\begin{theorem}
-	Given a partial function \(f : X \to Y\) undefined on \(x \in X\) and a set \(A \subseteq Y\), \(f(x) \not\in A\).
-\end{theorem}
-\begin{proof}
-	As given, \(f\) is undefined on \(x\). That is, \(\lnot \exists y . fxy\). By definition of equality and function application then, \(\lnot \exists y . f(x) = y\).
-
-	By way of contradiction, assume \(f(x) \in A\). Therefore,
-	\[f(x) \in A \implies \exists y . f(x) = y \land y \in A\]
-	by existential introduction. In particular,
-	\[\exists y . f(x) = y \land y \in A \implies \exists y . f(x) = y.\]
-	However, it is given that \(\lnot \exists y . f(x) = y\). Thus, we have a contradiction. Hence, \(f(x) \not\in A\).
-\end{proof}
-
-One can easily extend this result as appropriate to \(A \subseteq Y^n\) by induction, however I only use and thus only state the base case. An immediate corollary considers explicit assertions of well-formedness:
-
-\begin{corollary}
-	Given a partial function \(f : X \to Y\) and set \(A \subseteq Y\),
-	\[x \in \dom f \land f(x) \in A \equiv f(x) \in A.\]
-\end{corollary}
-\begin{proof}
-	Observe that \(x \not\in \dom f\) if and only if \(f\) is undefined on \(x\). Thus, by the theorem, if \(x \not\in \dom f\), then \(f(x) \not\in A\). By the contrapositive, if \(f(x) \in A\), then \(x \in \dom f\). Since the first conjunct is materially implicated by the second, it is vacuous. That is,
-	\(x \in \dom f \land f(x) \in A \equiv f(x) \in A\).
-\end{proof}
-
-We may then immediately put this corollary in the context of DPL:
-
-\begin{corollary}
-	Given a partial assignment function \(g : \Sigma \to D\) and a 1-place predicate \(R\),
-	\[i \in \dom g \land g(x) \in R \equiv g(x) \in R.\]
-\end{corollary}
-
-That is, \(i \in \dom g\) is vacuous given predicate interpretation with variables \(\llbracket R x \rrbracket\) is mediated by an assignment function. So while we could define familiarity \(!x\) to conjoin with \(i \in \dom g\), that is immediately vacuous as soon as that assignment \(g(i)\) is actually called upon. Even a minimal utterance \textit{Her_i.} isn't merely asserting \(i \in \dom g\).
-
-Finally, even without stating such partial functions induce falsity, they are otherwise malformed and can thus be treated as false within DPL for purposes of assignment relations \(\llbracket \cdot \rrbracket\) as observed above.
-
-\subsection{Entity-Based Familiarity}\label{sec:entity-familiarity}
-Our definition of familiarity \(g\llbracket ! x\rrbracket h \coloneqq g = h \land h(x) \in g(\Sigma \setminus \{x\})\) is odd coming from the Heimian index-familiarity tradition. I reason that this is the appropriate understanding of familiarity in DPL. (i) As seen in the previous section, Heimian \(i \in \dom g\) is largely vacuous, so we do need a new account of familiarity, or else ellide it from the formal language. I also point out that (ii) entity-familiarity (though not quite this form) is implied by Heimian index-familiarity: if a phrase has a familiar index, then it must be referred to a familiar entity---i.e. that entity referred by the familiar index. Finally, this is almost exactly the position of anaphoric definites such as outlined by \citet{lawWeNeedTwo2025} (L\&L): a definite noun phrase is assigned itsown index \(u\) and is interpreted as a composition of index instantiation \(\exists u\), anaphoric reference \(u = v\) to another index \(v\), and a uniqueness check \(1_u\) on \(u\) as in (\ref{ex:law-def-interpretation}).
-
-I will also note that the anaphoric approach of L\&L is challenged by the markedness of completely ambiguous referents, the present \(!x\) faces the same issue. They further note that other times such ambiguous definite reference is fine. I think these are more contradictorily ambiguous than properly unacceptable. Under L\&L, such ambiguity arrises in index-assignment at LF; whereas under the present analysis, we get a non-unique set (thus, we must strike down uniqueness \(1_u\)) of assignments (one to \(i\), the other to \(j\)) which simply is the meaning of ambiguous interpretation.
+\section{Details of Dynamic Predicate Logic}\label{sec:details-of-dpl}
+\subsection{Presupposition}\label{sec:presupposition}
+\subsubsection{Background}
 
 \begin{exe}
-	\ex {If a bishop_i meets a bishop_j, the bishop_{i/j} blesses the bishop.}
+	\ex {\begin{xlist}
+			\ex {Jane noticed Fido was hungry.}
+			\ex {Fido was hungry.}
+		\end{xlist}}\label{ex:presup:hungry-fido}
+	\ex {\begin{xlist}
+			\ex {The King of France is bald.}
+			\ex {There is a King of France.}
+		\end{xlist}}\label{ex:presup:king-of-france}
 \end{exe}
+
+In the above, the (a) sentences presuppose the (b) ones---it is infelicitous to even consider the truth or falsity of (a) in any context that doesn't hold (b). For the sake of exposition, I will take the common undefinedness interpretation of presuppositions so that, given a context \(C\), if (b) is false, then (a) is undefined. The major upshot of undefinedness for \(\phi\), which I will make use of throughout, is that they induce malformedness in formulas \(\xi\) containing them (i.e. of which \(\phi\) is a subformula) so that certain classes of presuppositions are inherent to the semantics or to ``asking the question.''
+
+A case in point is covered in \S\ref{sec:partial-vacuity}: if a partial assignment function \(g : \Sigma \to D\) is undefined for a given variable \(x \in \Sigma\), then for any 1-ary predicate \(R\), \(R(g(x))\) is itself undefined. Thus, we do not need Heimian index-familiarity presuppositions \(x \in \dom g\) if we assume partial assignment functions.
+
+\subsubsection{Presupposition in DPL}
+Now, as we follow \cite{groenendijkDynamicPredicateLogic1991} (G\&S)'s Dynamic Predicate Logic (DPL), I wish to take an aside to discuss the nature of presupposition in DPL. In DPL, concerning itself chiefly with anaphora, contexts are largely equatable with assignment functions \(G \ni g : \Sigma \to D\) (where \(\Sigma\) is the set of variables/indices and \(D\) is the set/domain of individuals), and I will follow this. At that, as I understand it, G\&S are chiefly concerned with ``context-changes'' interpreted as relations \(\llbracket\phi\rrbracket \subseteq G \times G\) between assignment functions. But then, how are we to fit presuppositional undefinedness into this system?
+
+Let me first recast the relation \(\llbracket\phi\rrbracket\) (for the moment ignoring presuppositions): Under G\&S, this is a relation between assignment functions \(\langle g,h \rangle \in \llbracket\phi\rrbracket\).\footnote{I will use set-inclusion \(\langle x,y \rangle \in R\), infix \(xRy\), and prefix \(R(x,y)\) notations largely interchangably, with one or another used to highlight a certain view of the situation, simply calculations, or otherwise help in readability. I will also throw in, to be introduced momentarily, functional notation: \(y \in R(x)\).} Now, I will recast this relation on \(G \times G\) into a multivalued function \(G \to \mathcal{P}(G)\):\footnote{Where \(\mathcal{P}(A)\) is the power set of the set \(A\).}
+\[\llbracket \phi \rrbracket (g) \coloneqq \{h \mid \langle g,h \rangle \in {}_{\text{G\&S}}\llbracket \phi \rrbracket\}\]
+where \({}_{\text{G\&S}}\llbracket \phi \rrbracket \subseteq G \times G\) is G\&S's original interpretation relation. Thus,
+\[\langle g,h \rangle \in {}_{\text{G\&S}}\llbracket \phi \rrbracket \equiv h \in \llbracket \phi \rrbracket(g).\]
+
+One may work out that this is indeed a simple recasting of G\&S's definition. What is striking is that falsity is simply being the empty set:
+\[g \not\models \phi \mathrel{\operatorname{iff}} \llbracket \phi \rrbracket (g) = \varnothing.\]
+
+With this multivalued-function interpretation of \(\llbracket \phi \rrbracket\), we get an immediate interpretation of presuppositional undefinedness: \(\phi\) is said to \textit{presuppose} iff \(\llbracket \phi \rrbracket : G \to \mathcal{P}(G)\) is partial,\footnote{Be careful that \(g\) being ``malformed'' should \textit{not} mean there is no true output \(h\) for \(\phi\) as this directly means, under G\&S's definitions, that \(g \not\models \phi\). That is, it is calling ``undefined'' just ``false.''}. I intentionally do not make reference to the presupposition \(\psi\)\footnote{Note that presuppositions \(\psi\) are predicates on assignment functions \(G \to \{0,1\}\), not necessarily DPL formulas. Though I will generally denote presuppositions \(\psi = \lambda g . g \models \pi\) based on DPL-formulas \(\pi\) with just the underlying formula \(\pi\). This should not be ambiguous in use.} involved to permit cases where \(\psi\) is obscure---though it can be generally generated as \(\psi = \lambda g . g \in G \setminus G_\phi\), where \(G_\phi\) is the domain of definition of \(\llbracket\phi\rrbracket\).
+
+Technically, every function \(G \to \mathcal{P}(G)\) is partial, even the well-defined ones with \(G = G_\phi\) and totally undefined ones with \(\varnothing = G_\phi\). Thus, we say that \(\phi\) \textit{strictly presupposes} iff \(G_\phi \neq G\). For those formulas ``without presuppositions,'' \(\psi = \top\) the tautology, so that \(G_\phi = G\). We are usually interested in those strictly presupposing formulas when talking about presupposition.
+
+When \(\phi\) is otherwise well-defined but we wish to talk about it carrying a presupposition \(\psi\), following the common subscript notation for presuppositions \(\phi_\psi\), we can generally write as so:
 
 \begin{exe}
-	\ex {\(\llbracket \text{\(\text{the}_v^u\) P}\rrbracket = \lambda P. 1_u (\exists u \cdot u = v \cdot S u) \cdot P u\)}\label{ex:law-def-interpretation}
+	\ex {Given \(\phi\) is not strictly presupposing and \(\psi\) is a predicate on assignment functions (interpreted as \(\operatorname{id} : g \mapsto g\) partial), then \(\llbracket\phi_\psi\rrbracket \coloneqq \llbracket \phi \rrbracket \circ \psi\).\footnote{This should be workable into something of the shape \(\llbracket\phi_\psi\rrbracket = \llbracket\psi;\phi\rrbracket\) where \(\psi\) is some formalized presupposition in the manner that G\&S have `tests' and `conditions'. Though I have not had the chance to work out the calculus.}}
 \end{exe}
 
-My entity-familiarity \(! u\) is largely equivalent to \(\exists u \cdot u = v\) just without explicit instantiation nor an anaphoric index---for any \(v\), \(u = v\) by virtue of incidental coreference, effectively shifting the role of anaphoric index assignment to the calculation of the space of assignment functions \(\mathcal{G}\). This said, I will maintain the present approach as it more cleanly handles the interaction of novelty and familiarity in TRCs. Were that definites \textit{the^u_v} inherently introduced an independent variable related by anaphora, we would be stuck explaining how the definite \textit{the^u_{v,w}} of TRCs is simultaneously anaphoric to the RC content (held by \(w\)) and whatever other index \(v\) supports the entity-familiarity.
+As some final notes: It should be clear that the interpretation function, elliding the formula \(\phi\), is a multiplace function \(\llbracket \cdot \rrbracket : \Phi \to G_\psi \to \mathcal{P}(G)\) from the DPL-formulas \(\Phi \ni \phi\). Further, most of G\&S's section 3 follows immediately from the \(h \in \llbracket \phi \rrbracket(g)\) relation. For example, truth \(g \models \phi\) shifts from G\&S's \(\exists h [\langle g,h \rangle \in \llbracket\phi\rrbracket]\) to \(\exists h [h \in \llbracket\phi\rrbracket (g)]\) and presuppositions follow immediately throughout.
 
+\subsection{Existential Closure and the Interpretation of Indefinites}\label{sec:closure-indefinites}
+One of G\&S's main benefits is that ``DPL allows us to translate an indefinite term uniformly as an existentially quantified phrase \textit{in situ}, i.e., when and where we encounter it in a structure, without any need of reanalysis,'' (p.~51). I would like to take a moment to revise this: DPL allows uniform, compositional interpretation of indefinites and does not need appealing to invisable necessity operators or parasitic binding; however, I claim that even in DPL, indefinites should not translate as existential quantifiers \textit{qua} quantifiers. Rather, I will show that DPL should treat indefinites in the Heimian manner as bare variables with a seperate rule of existential closure, and thus should also have index-novelty presuppositions.
+
+\subsubsection{Existential Closure}\label{sec:existential-closure}
+One of the predominate benefits of systems of existential closure as in \citet[p.~33]{heimSemanticsDefiniteIndefinite1982} is accounting for indefinites' exceptional scoping abilities. The complement clause of \textit{rumor} is a scope-island: the universal import of \textit{each} in (\ref{ex:rumor-scope}) cannot scope above \textit{rumor} to create a \textit{de re} reading, which requires a rumor for each of my students. However, an indefinite in (\ref{ex:rumor-indef}) is exceptionally scopally ambiguous, permitting both \textit{de dicto} (\ref{ex:rumor-indef-dicto}) and \textit{de re} (\ref{ex:rumor-indef-re}) readings.
+
+\begin{exe}
+	\ex {(\cite{fodorReferentialQuantificationalIndefinites1982}, ex.~56)\\
+		John overheard the rumor that each of my students had been called before the dean.
+		\begin{xlist}
+			\ex[\ok] {(rumor > \(\forall\)) \textit{de dicto:} John overhead the rumor ``each of [speaker]'s students has been called before the dean.''}\label{ex:rumor-scope-dicto}
+			\ex[*] {(\(\forall\) > rumor) \textit{de re:} For each of my students, John overheard the rumor that they had been called before the dean.}\label{ex:rumor-scope-re}
+		\end{xlist}}\label{ex:rumor-scope}
+	\ex {(\cite{fodorReferentialQuantificationalIndefinites1982}, ex.~58)\\
+		John overheard the rumor that a student of mine had been called before the dean.
+		\begin{xlist}
+			\ex[\ok] {(rumor > \(\exists\)) \textit{de dicto:} John overheard the rumor ``a student of [speaker]'s has been called before the dean.''}\label{ex:rumor-indef-dicto}
+			\ex[\ok] {(\(\exists\) > rumor) \textit{de re:} There is a student of mine such that John overheard the rumor that they had been called before the dean. (e.g. the rumor was about Mary)}\label{ex:rumor-indef-re}
+		\end{xlist}}\label{ex:rumor-indef}
+\end{exe}
+
+Given existential closure, this is naturally handled by interpreting the indefinites as bare variables and closing either within the embedded CP yielding \textit{de dicto} (\ref{ex:rumor-indef-dicto}) or above the matrix yielding \textit{de re} (\ref{ex:rumor-indef-re}). As other quantifiers such as \textit{each} (\ref{ex:rumor-scope}) do not engage in such long distance binding, they tidely obey the scope-island.
+
+On the other hand, as QR is not available here, a DPL without existential closure is forced to interpret \textit{de dicto}, something like (\ref{ex:rumor-dpl-no-closure}), and predicts \textit{de re} readings are unavailable contrary to the fact.
+
+\begin{exe}
+	\ex {\(\iota r ; \text{rumor}(\exists x ; \text{called}\,x)(r) ; \text{heard}(J,r)\)\footnote{Here for the moment letting \(\iota\) just be ``whatever is going with definites.''}}\label{ex:rumor-dpl-no-closure}
+\end{exe}
+
+It should be noted that DPL does generally permit wide readings---(\ref{ex:wide-object}) can be interpreted with the indefinite's existential import outside both the universal's restrictive and nuclear scopes. However, this depends on Quantifier Raising (QR) in LF. Hyper-ordinary, surface-position interpretation of indefinites only gives low readings, just like most all semantic theories. The ``\textit{in situ}'' translation DPL does buy us is that within the sentence, i.e., we do not need exceptional QR into supra-sentential textual phrases nor existential closure at such levels. Interpretation is well constrained to the sentence.
+
+\begin{exe}
+	\ex {(\ok \(\exists > \forall\), \ok \(\forall > \exists\)) Every boy climbed a tree.}\label{ex:wide-object}
+\end{exe}
+
+\subsubsection{Index Novelty}\label{sec:index-novelty}
+Now, with existential closure, we need a method to ensure that indefinites are assigned different indices. Heim derives her Novelty Condition from examples like (\ref{ex:indef-and-indef}).
+
+\begin{exe}
+	\ex {(\cite{heimSemanticsDefiniteIndefinite1982}, p.~99, ex.~12)\\
+		He likes a cat_i and she hates a cat_j. \hfill (*\(i=j\)}\label{ex:indef-and-indef}
+\end{exe}
+
+The indices \(i\) and \(j\) are not naturally interpretted as identical (though incidental coreference may be possible). Heim identifies existential necessarily applying above the entire utterance, thereby requiring the Novelty Condition---``an indefinite NP must not have the same referential index as any NP to its left'' (p.~100) or \(i \not\in \operatorname{Dom}(F)\) (p.~202)---to outlaw the *\(i = j\) reading. Now, Heim identifies this high closure on the basis of identifying the whole phrase as a single nuclear scope; this does not strike me as necessary, or even particularly likely---in fact, \citet[p.~9, ex.~13]{diesingIndefinites1992} claims nuclear scope is essentially VP---if (\ref{ex:indef-and-indef}) features two distinct nuclear scopes with two distinct existential closures, it is not strictly necessary that \(i \neq j\), you just get essentially \((\exists x \phi) \land (\exists x \psi)\).\footnote{While \((\exists x \phi) \land (\exists x \psi)\) is classically equivalent to \((\exists x \phi) \land (\exists y \psi)\), the analogous formulas \(\exists x ; \phi ; \exists x ; \psi\) and \(\exists x ; \phi ; \exists y ; \psi\) are formally distinct in DPL: they certainly have the same satisfaction sets/truth-conditions, but the production set of the latter has the potential to bind free occurances of \(y\) to come while the former, in a sense, further loses reference to that \(x\) which satisfies \(\phi\).} A more striking example is (\ref{ex:rumor-and}):
+
+\begin{exe}
+	\ex {John overheard the rumor that Mary likes a cat_i and hates a cat_j.\footnote{For the sake of exposition, we take that \textit{like} and \textit{hate} are contradictory states. Examples should be workable with, e.g., strict temporal sequencing of events that would make this a more proper contradiction.}}\label{ex:rumor-and}
+\end{exe}
+
+Recall above with (\ref{ex:rumor-indef}) that these kinds of \textit{rumor}-sentences do not permit QR and so strongly suggest existential closure at a higher, dominating level to get \textit{de re} readings. (\ref{ex:rumor-and}) too has \textit{de re} readings, particularly it allows both cats to be read \textit{de re} with wide scope (in fact, it receives all \textit{a priori} possible configurations of \textit{de re}/\textit{de dicto} for each cat). This more strongly indicates the importance of the Novelty Condition: should \(i = j\), we get essentially the DPL-formula
+\[\iota r ; \exists x ; \text{rumor}(\text{cat}\,x ; \text{like}(M,x) ; \text{cat}\,x ; \text{hate}(M,x))(r) ; \text{heard}(J,r).\]
+This, of course, requires Mary to have contradictory opinions about a given cat (or a rumor thereof anyhow) which is clearly not an available reading of (\ref{ex:rumor-and}) (excepting again incidental coreference).
+
+On the other hand, should the second indefinite carry some form of Novelty Condition presupposition (say, \(\lambda g.x \not\in \dom(g)\)), \(i = j\) results in undefinedness and thus *\(i = j\) is unacceptable, as expected.
+
+Finally, I will note that while index-novelty is a presupposition of indefinites, I will require it to project to its existential closure so that \textit{a cat} translates as \(\exists x_{\nu x} ; \cdots ; \text{cat}\,x\). I am not presently concerned with presupposition projection, so I evade the details but I will point out that \(\nu x\) after \(\exists x\) is doomed to failure as \(\exists x\) is precisely that which asserts \(x\) is available for subsequent use (see below for why \(\exists x\) should be present and have exactly this behavior). It is important we account for (\ref{ex:rumor-and}), this is essentially a product of double novelty \(\exists x_{\nu x, \nu x}\) and one of several will work, two possible explanations are provided: (i) the presupposition is \(\nu x \circ \nu x\) of which the leftmost is vacuous and thus excluded as a general principle against vacuity, or (ii) each syntactic indefinite induces itsown existential closure operator and we thus get \(\exists x_{\nu x} ; \exists x_{\nu x}\) the second of which fails its presupposition.
+
+\subsubsection{Implications for Assignment Functions}\label{sec:partial-vacuity}
+We have so far seen that even DPL requires existential closure, which itself requires index-novelty presuppositions. The present issue then is how to account for index-novelty in DPL. Following Heim, this should look something like
+
+\begin{exe}
+	\ex {\textbf{Index-Novelty:} \(\nu u \coloneqq \lambda g . u \not\in \dom(g)\)}
+\end{exe}
+
+However, this doesn't make much sense in G\&S's basic system as they find assignment functions \(g \in G\) to be well-defined \(g : \Sigma \to D\), where \(\Sigma\) is the set of variables/indices and \(D\) is the set/domain of individuals. In fact, any semblance of index-novelty presuppositions seem defunct if we require the relation between indices and individuals to be defined for every index. For this reason, I allow assignment functions \(g : \Sigma \to D\) to also be partial. We then get
+
+\begin{exe}
+	\ex {Given a partial assignment function \(g : \Sigma \to D\), the \textit{domain of definition} is \(\dom(g) \coloneqq \{u \in \Sigma \mid \exists \mathfrak{x} \in D : g(u) = \mathfrak{x}\}\).}
+\end{exe}
+
+An alternative method to tracking index-novelty might be assignment to empty individuals \(g : \Sigma \to D \cup \{\varepsilon\}\) (cf. \#_e of \cite{beaverNoveltyFamiliarityFree2015}) \footnote{Leaving as a separate question whether or not \(\varepsilon\) should formally be an individual \(\varepsilon \in D\).} such that any \(\varepsilon\) induces undefinedness in any predicate \(R \varepsilon\), etc. However, this seems to me a mere further stipulation whereas partial functions naturally induce the desired effects: If \(x \not\in \dom(g)\) (i.e. \(g(x)\) is undefined), then \(h \in \llbracket R x \rrbracket(g) \equiv g = h \land \langle g(x) \rangle \in F(R)\) for any (unary) predicate \(R\); this is immediately undefined by virtue of containing \(g(x)\) which is itself undefined.
+
+This undefinedness projection with partial assignment functions does seem to generally make existential operators \(\exists x\) superfluous, however I will maintain them for the following: First, a sensible interpretation of an existential quantifier \(\exists x \phi\) should ensure that the given variable \(x\) is actually defined for \(\phi\) so we will update \(\llbracket \exists x \rrbracket\) in light of partial \(g\) to ensure this. This could be a ``postsupposition'' \(h \in \llbracket \exists x \rrbracket(g) \implies x \in \dom h\), or we could directly update the meaning of random resets. For concreteness, I choose the latter as the inuition behind \(g[x]h\) meaning ``assignment \(h\) differs from \(g\) at most with respect to the value it assigns to \(x\)'' (G\&S \S2.3) seems to suggest that \(x\) should actually be defined in \(h\) thus,
+\begin{exe}
+	\ex {\textbf{Random Reset:} \(g[x]h \coloneqq x \in \dom(h) \land \forall y \in \Sigma \setminus \{x\}, h(y) = g(y)\)}
+\end{exe}
+Now then, we see that the existential operator isn't actually redundant in this DPL as, e.g., \(\exists x ; R x\) and \(R x\) have different satisfaction sets: the latter requires assignments \(g\) to provide their own value for \(x\) whereas the former allows these and more. This is precisely the difference between presupposing existence \textit{the N is X} and asserting it \textit{there is a(n) N X}/\textit{a(n) N is X}. Finally, \(\exists x ; \cdots ; R x\) and \(R x\) have different relations to clause-taking functions like \textit{rumor}. This is important for differentiating \textit{de re} and \textit{de dicto} readings.
+
+As a final note, Heim's Familiarity Condition \(i \in \operatorname{Dom}(F)\) (i.e. \(i \in \dom(g)\) presently) is a completely vacuous presupposition given the above---it is an immediate effect of partial functions made to accomodate the Novelty Condition.
+
+\subsection{Interpretation of Definites}\label{sec:definites}
+As above at the end of \S\ref{sec:partial-vacuity}, Heimian index-familiarity is vacuous in the DPL under consideration. So, what is the interpretation of definites?
+
+First, as Heim (p.~154) puts it definites presuppose their own content: (\ref{ex:unicorn}) is clearly unacceptable in any context without unicorns, in fact, it should be unacceptable with any assignment function not assigning \(u\) to a unicorn (which of course entails the existence of unicorns). Such a presupposition is given in (\ref{ex:unicorn-presup}).
+
+\begin{exe}
+	\ex {\begin{xlist}
+			\ex {The unicorn_u is rich.}\label{ex:unicorn}
+			\ex {\(\lambda g.g \models \text{unicorn}\,u\)}\label{ex:unicorn-presup}
+		\end{xlist}}
+\end{exe}
+
+Now, one striking fact is that some definites do not carry the oft-assumed uniqueness presupposition: those refering to indefinites; (\ref{ex:fred}) (\ok \(i = j\)) does not require Fred's office hours to be a lonely affair. However, otherwise, when taking deictic reference (\ok \(i \neq j\)), uniqueness must project: if the second student is not ``that one which came to Fred's office hours,'' we must be talking about a uniquely salient student.
+
+\begin{exe}
+	\ex {(\cite{lawWeNeedTwo2025}, ex.~3) A student_i came to Fred's office hours. The student_j asked for a higher grade.\hfill(\ok \(i = j\), \ok \(i \neq j\))}\label{ex:fred}
+\end{exe}
+
+Now, contra \citet{lawWeNeedTwo2025} and rather with Heim (p.~156), I take that uniqueness is not even a presupposition of definites, just a pragmatic implicature of coherent context-satisfaction. The argument is essentially that, yes, uniqueness is sufficient for definites but it is not necessary: First, literal ontological uniqueness is obviously not required. Second, as Heim puts it, even with a domain holding multiple unicorns \(|D \cap \text{unicorn}| > 1\), (\ref{ex:unicorn}) is not infelicitous---the speaker may find this a perfectly acceptable thing to say---but it would be hopelessly ambiguous for the listener and thus generally pragmatically unacceptable.
+
+What is more intriguing is that (\ref{ex:bishop}) and (\ref{ex:sage-plant}) are not completely unacceptable. They are slightly clunky wordings as \textit{the bishop} would be more natural with \textit{he}; (\ref{ex:sage-plant}) works best if the shop clerk is warning a customer about their sage-plant selling habits. But they're certainly not infelicitous and undefined in the context.
+
+\begin{exe}
+	\ex[?\ok] {A bishop_i met a bishop_j. The bishop_k blessed him.\\\null\hfill(*\(i = j\), \ok \(k = i\), \ok \(k = j\))}\label{ex:bishop}
+	\ex[?\ok] {\textit{Context: The sage plants at this shop are only sold in flats of nine.} The sage plant you buy here is bought with eight others.}\label{ex:sage-plant}
+\end{exe}
+
+Despite this, for the sake of exposition, I do wrap the pragmatic unacceptability of non-unique definites into a presupposition following essentially \citet{lawWeNeedTwo2025}. However, while I find anaphoric reference in the presupposition a productive account of (\ref{ex:fred}), I do not think the novel index involved should be produced into the output for independent binding. In particular, following, e.g., \citet{grodzinskyInnatenessBindingCoreference1993}, Condition C of the Binding Theory is evaded in (\ref{ex:principle-c}) because it does not conflict with their Rule I of intrasentential coreference: \textit{the man} has different truth conditions with respect to \textit{only} than a variable would---cf. (\ref{ex:principle-a}) but not (\ref{ex:principle-c}) has a reading where only Oscar is self-aware---thus evasion is allowed. Were definites asserting anaphoric reference, excepting inconsequential presuppositions, they should not be substantially different from a pronoun, which is clearly not the case.
+
+\begin{exe}
+	\ex {\begin{xlist}
+			\ex {Everyone thinks a man^i is clever. Only \textit{he}_i has realized the man_i is incompetent.}\label{ex:principle-c}
+			\ex {Everyone thinks a man^i is clever. Only \textit{he}_i has realized he_i is incompetent.}\label{ex:principle-a}
+		\end{xlist}}
+\end{exe}
+
+\citet{lawWeNeedTwo2025}'s definites' uniqueness presupposition is as so:
+
+\begin{exe}
+	\ex {Given predicate \(R\), \(1_u^v R \coloneqq \lambda g . |\{h(u) \mid h \in \llbracket \exists v; v = u; R v \rrbracket(g)\}| = 1\)}
+	\ex {\(\llbracket v = u \rrbracket(g) \coloneqq \{h | g = h \land h(v) = h(u)\}\)}
+\end{exe}
+
+If \(v = u\) as in isolated definites, uniqueness is enforced. If \(v \neq u\) as in anaphoric definites (\ref{ex:fred}), no uniqueness projects. In both cases, definedness on \(u\) is implicit in \(h(u)\) in \(\llbracket v = u\rrbracket\), thus definites presuppose their indexed content as desired even without uniqueness.
+
+The relation (\ref{ex:bishop}-\ref{ex:sage-plant}) to TRCs and TCs in general is a point of future study, such may be leveraged into explanations of exceptions to the anti-indefiniteness (cf. \cite{grosuAmountRelatives2017}) and anti-definiteness effects (cf. \cite{abbottDefinitenessExistentials1997}).
+
+
+\subsection{Interim Summary}
+We have seen a number of results forcing us to subtly revise G\&S's DPL: \S\ref{sec:presupposition} showed that update-interpretation \(\llbracket \phi \rrbracket : G \to \mathcal{P}(G)\) should be partial to presuppositions to induce undefinedness; \S\ref{sec:closure-indefinites} demonstrated and immediate application of presuppositions and their further implications for the theory. \S\ref{sec:existential-closure} showed that, on account of indefinites' exceptional scope-taking capabilities, even DPL requires rules of existential closure, even with Quantifier Raising. On the basis of conjoined indefinites also taking exceptional scope, \S\ref{sec:index-novelty} showed that existential closure itself requires further index-novelty presuppositions. Thus, with \S\ref{sec:partial-vacuity}, DPL should admit partial assignment functions to account for such index-novelty; these partial functions then immediately make Familiarity Condition presuppositions completely vacuous by virtue of the partial function mediating the relationship between indices and the entities involved in predication. Finally, \S\ref{sec:definites} shows that definites still have some semblance of familiarity, if not exactly Heimian.
 
 \section{Future Issues}\label{sec:mysteries}
 \subsection{Non-Issue: Amounts}
