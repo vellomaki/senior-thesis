@@ -8,6 +8,7 @@
 \WarningFilter{biblatex}{Patching footnotes failed}
 \usepackage[
 style=authoryear,
+date=year,
 natbib,
 doi=false,
 isbn=false,
@@ -348,80 +349,42 @@ We saw above that index-novelty in TCs induced anti-definiteness. \textit{Ceteri
 
 Do we simply abandon familiarity and novelty? I claim no, and rather point out that index-novelty creates a grey-zone as to entity-novelty/familiarity. Let us explore more carefully what is going on by following the development of discourse and knowledge in context in the following sections.
 
-\subsection{Prelude}
-One may note that Heim shifts definites' commonly attested uniqueness (\(\forall y . P(y) \to y=x\)) to familiarity on point that uniqueness is not actually necessary for definites: in the context of being surrounded by our cats, so long as there is a uniquely ``salient'', ``most likely'', or ``relevant'' (or something along that sense) cat, definites may be produced (see \S\ref{sec:definites} about apparent uniqueness after familiarity):
+The central tenet is that, much like Heim's ``wine glass,'' the head of a TRC is anaphoric but now to the index supplied by the TRC.
 
 \begin{exe}
-	\ex {The cat has a hat.}\footnote{It is in fact a leaf.}
+	\ex {(\cite{heimSemanticsDefiniteIndefinite1982}, p.~28, ex.~28b)
+		A wine glass^i broke last night. The wine glass_i that broke last night had been very expensive.}
 \end{exe}
 
 \subsection{Introductory TRCs}\label{sec:as-mentioned}
-We pointed out above that TCs introduce indices. Let us return to the garden. Should I (but not you) spot an orange cat with a hat \(\mathfrak{C}\) in the otherwise uninhabited garden I may completely inoccuous remark (\ref{ex:unremarkable}). However, (\ref{ex:blue:intro}) would be a presently strange utterance. What is interesting for the present purposes is that the TRC (\ref{ex:blue:intro}) is unacceptable as an out-of-the-blue statement; such is illustrated in Figure~\ref{fig:blue:intro}.\footnote{Note there cannot be a prior reference to \(\mathfrak{C}\) (*\(g^{v\,\mapsto\,\mathfrak{C}}\)) as \(\mathfrak{C}\) is completely unknown.} It seems the familiarity of definites is not observed thereby leading to unacceptability. Note too that if \(\mathfrak{C}\) becomes salient and enters the common ground, say by jumping on your sweater, (\ref{ex:blue:intro}) is still unacceptable, now by TC index-novelty in the manner of the (B) context of the `unknown car' example above.
+Let us return to the seemingly cat-less garden. Should I (but not you) spot an orange cat with a hat \(\mathfrak{C}\) in the otherwise uninhabited garden I may completely inoccuous remark (\ref{ex:unremarkable}). However, (\ref{ex:blue:intro}) would be a presently strange utterance. What is interesting for the present purposes is that the TRC (\ref{ex:blue:intro}) is unacceptable as an out-of-the-blue statement. It seems the familiarity of definites is not observed thereby leading to unacceptability. More precisely, the TRC involves a presupposition (\ref{ex:presup-exist}) of the existence of a garden-cat. If the domain of individuals \(D\) contains no such cat, there can be no acceptable assignment function (which are necessarily to \(D\)). This is clearly a failure of Gricean Relevance thus requiring accomodation in the lack of a known, non-salient garden cat.
 
 \begin{exe}
 	\ex {There's a cat here in the garden.}\label{ex:unremarkable}
-	\ex {The cat there is in the garden has a hat.}\label{ex:blue:intro}
+	\ex {The cat_u there_u is in the garden has a hat.
+		\begin{xlist}
+			\ex {\((\text{cat}_u)_{1_u^v R_u \cap \text{cat}} ; \text{hat}\,v\)\footnote{(\ref{ex:blue:intro}) may or may not assert that something is in the garden, the important part is that we presuppose such. The indexation here gives me a headache. I need to look more at the presuppositional vs. assertive status of restrictive relative clauses as well as their relation to compositionality in DPL.}}
+			\ex {\(1_u^v R_u \cap \text{cat} = \lambda g . |\{h(u) \mid h \in \llbracket \exists v ; v=u ; R_u v ; \text{cat}\,v\rrbracket(g)\}| = 1\)}
+			\ex {\(R_u = \lambda v . (\exists u ; \text{cat}\,u; \text{garden}\, u)_{\nu u}\)\footnote{This is intentionally left without reference to the input \(v\).}}\label{ex:presup-exist}
+		\end{xlist}
+	}\label{ex:blue:intro}
 \end{exe}
 
-\begin{figure}[htb]
-	\centering
-	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node at (0,0) (input) {\(g\)};
-		\node at (1,0) (novel) {\(g^{u\,\mapsto\,\mathfrak{C}}\)};
-		\node at (2,0) (garden-cat) {\(g^{u\,\mapsto\,\mathfrak{C}}\)};
-		\node at (3,0) (familiar) {\(\varnothing\)};
-		\node[anchor=west] at (familiar.east) (familiar-expl) {\(\lnot \exists v \neq u . g(v) = g(u)\)};
-		\node at (0,-1) (label-input) {Input};
-		\node at (1,-1) (label-novel) {\(\nu u\)};
-		\node at (2,-1) (label-cat) {\(\text{garden}\,u \cdot \text{cat}\,u\)};
-		\node at (3,-1) (label-familiar) {\(!u\)};
-		\draw[->] (input) -- (novel);
-		\draw[->] (novel) -- (garden-cat);
-		\draw[->] (garden-cat) -- (familiar);
-	\end{tikzpicture}
-	\caption{Failed TRC introduction}
-	\label{fig:blue:intro}
-\end{figure}
+It might be noted that if I had reason to believe you knew of \(\mathfrak{C}\), but you didn't know such of myself (and I knew that) so that \(D\) still was without garden cats, you would be able to recall \(\mathfrak{C}\) in pragmatic accomodation and conclude that that is the cat I'm talking about.
 
 \subsection{Recollective TRCs}\label{sec:recall}
-Let us fix my uttering (\ref{ex:unremarkable}) in the past and skip forward to a context where \(\mathfrak{C}\) is nonsalient and thus without any (particular) index. (\ref{ex:blue:def}) would be an odd utterance presumably by familiarity as there is no (particular) index referring to \(\mathfrak{C}\). However, (\ref{ex:blue:trc}) is perfectly natural.
+Let us fix my uttering (\ref{ex:unremarkable}) in the past and skip forward to a context where \(\mathfrak{C}\) is nonsalient and thus without any (particular) index. (\ref{ex:blue:def}) would be an odd utterance presumably by familiarity as \(mathfrak{C}\) is not in the salient domain \(D\). However, (\ref{ex:blue:trc}) is perfectly natural.
 
 \begin{exe}
 	\ex[?] {The cat in the garden had a hat.}\label{ex:blue:def}
 	\ex[] {The cat there was in the garden had a hat.}\label{ex:blue:trc}
 \end{exe}
 
-Let me highlight this unremarkability: readers following along with theirown judgements may find TRCs to be generally strange---informants repeatedly report they are ``unnatural'', a plain RC without \textit{there} or even just a prepositional phrase (PP) would be better, or simply ``I wouldn't say that.'' Yet here is a context wherein the TRC (\ref{ex:blue:trc}) is substantially more natural than the analogous PP.
+Let me highlight this unremarkability: readers following along with their own judgements may find TRCs to be generally strange---informants repeatedly report they are ``unnatural'', a plain RC without \textit{there} or even just a prepositional phrase (PP) would be better, or simply ``I wouldn't say that.'' Yet here is a context wherein the TRC (\ref{ex:blue:trc}) is substantially more natural than the analogous PP.
 
-Now, the question is, why is (\ref{ex:blue:trc}) better than (\ref{ex:blue:def})? That is, how do TRCs support definites' familiarity? This is where the considerations of dynamic semantics and the development of intra-sentential discourse come into play: I claim that before the utterance of (\ref{ex:blue:trc}), \(\mathfrak{C}\) is truly unfamiliar---the contextually established index for \(\mathfrak{C}\) is not readily available---however \(\mathfrak{C}\) is in the common ground, supported by \textit{some} index by virtue of my earlier remark (\ref{ex:unremarkable}). This non-familiarity passes the novelty conditions of the embedded TC and thus \(\mathfrak{C}\) is introduced to the discourse. Having just been (re-)introduced, \(\mathfrak{C}\) is sufficiently familiar to pass definiteness.
+Now, the question is, why is (\ref{ex:blue:trc}) better than (\ref{ex:blue:def})? That is, how do TRCs support definites' familiarity? This is where the considerations of dynamic semantics and the development of intra-sentential discourse come into play: I claim that before the utterance of (\ref{ex:blue:trc}), \(\mathfrak{C}\) is truly unfamiliar---it's not in \(D\)---however \(\mathfrak{C}\) is in the common ground. This non-familiarity passes the novelty conditions of the embedded TC and thus \(\mathfrak{C}\) is introduced to the discourse. Having just been (re-)introduced, \(\mathfrak{C}\) is sufficiently familiar to pass definiteness.
 
-Such recollective ability of TRCs is illustrated in Figure~\ref{fig:blue:trc}. I assume the definite's contribution occurs after the RC, either in simply the manner of combining RCs with their hosts or perhaps as a postsupposition.
-
-\begin{figure}[htb]
-	\centering
-	\begin{tikzpicture}[xscale=2,yscale=.8]
-		\node at (0,0) (input) {\(g^{*\,\mapsto\,\mathfrak{C}}\)};
-		\node at (1,0) (novel) {\(g^{\substack{*\,\mapsto\,\mathfrak{C}\\u\,\mapsto\,\mathfrak{C}}}\)};
-		\node at (2,0) (garden-cat) {\(g^{\substack{*\,\mapsto\,\mathfrak{C}\\u\,\mapsto\,\mathfrak{C}}}\)};
-		\node at (3,0) (familiar) {\(g^{\substack{*\,\mapsto\,\mathfrak{C}\\u\,\mapsto\,\mathfrak{C}}}\)};
-		\node at (0,-1) (label-input) {Input};
-		\node at (1,-1) (label-novel) {\(\nu u\)};
-		\node at (2,-1) (label-cat) {\(\text{garden}\,u \cdot \text{cat}\,u\)};
-		\node at (3,-1) (label-familiar) {\(!u\)};
-		\draw[->] (input) -- (novel);
-		\draw[->] (novel) -- (garden-cat);
-		\draw[->] (garden-cat) -- (familiar);
-	\end{tikzpicture}
-	\caption{TRC Recall}
-	\label{fig:blue:trc}
-\end{figure}
-
-It should be noted that (\ref{ex:blue:trc}) cannot refer to any absolutely novel (i.e. unknown by you) entity\footnote{Well, (\ref{ex:blue:trc})/(\ref{ex:blue:intro}) could be uttered out-of-the-blue but it would require accomadation. Various responses are felicitous: \textit{There was/is a cat in the garden?} or \textit{What cat?}} as seen with (\ref{ex:blue:intro}). This is very odd. For some reason, (\ref{ex:blue:trc}) can support \textit{recalling} an entity, but it can't \textit{introduce} that entity. Whatever novelty/introductory force TRCs have, the definiteness presupposition still projects. If we followed \citet{heimSemanticsDefiniteIndefinite1982}'s account of the index \(i\) either being in the domain \(D(c)\) or not as the novelty-familiarity paradigm, there are three routes: (i) handle TC-novelty and definite-familiarity simultaneously, in which case we have the immediate contradiction which yields TCs' anti-definiteness; (ii) handle novelty before familiarity, in which case we support (\ref{ex:blue:def}) but overgenerate (\ref{ex:blue:intro}); or, (iii) handle familiarity before novelty, which blocks (\ref{ex:blue:intro}) but overly restricts (\ref{ex:blue:trc}). Trying to abadon novelty/familiarity conditions, first note that this drops the explanation for TCs' anti-definiteness, but it also loses any explanations of any of the TRC facts.
-
-I claim that we don't need to go searching in an entirely different realm for accounts of the empirical phenomena; rather, we need a richer notion of familiarity. I will maintain novelty as index-based as well-established by Heim (and others), as we have extended indefinites' novelty to TCs, and I will maintain the above claim that this novelty supports familiarity. This leaves us with a case of overgenerating (\ref{ex:blue:intro}).
-
-My solution is to shift familiarity from indices to entities. Recall from \citet{abbottDefinitenessExistentials1997} that TCs independently can pick up known entities. If definites must (also) be familiar \textit{entities} and not (just) familiar indices, then they should never be able to introduce totally novel entities (without accomadation). Thus is (\ref{ex:blue:intro}) ruled out.
-
+Such recollective import of TRCs is exactly what was considered with pragmatic acommodation briefly remarked at the end of the previous section. In contrast, the non-TRCed definite (\ref{ex:blue:def}) does not so easily support recollective accomodation, presumably due to TRCs having an explicit existential presupposition.
 
 % \subsection{The Extent of Novelty}\label{sec:novelty}
 % Finally, let us return to TRCs embedded in other TCs: Again, let me have remarked (\ref{ex:unremarkable}). Should I go on to spot that orange garden cat \(\mathfrak{C}\) in the office, I might inform you:
@@ -491,7 +454,7 @@ We have seen a number of facts about TCs and TRCs:
 
 \begin{enumerate}[label=(\roman*)]
 	\item Indefinites have a novelty condition.
-	\item Definites have a familiarity condition, rather than the traditional strict uniqueness.
+	\item Definites have a familiarity condition.
 	\item TC-novelty and definite-familiarity are closely related so as to yield TCs' definiteness facts.
 	\item Despite their TC embedded content, TRCs cannot introduce novel entities out-of-the-blue \S\ref{sec:as-mentioned} (\ref{ex:blue:intro}).
 	\item TRCs cannot immediately refer to a salient/indexed entity, indicating TC-novelty is still at issue \S\ref{sec:as-mentioned} (\ref{ex:blue:intro}).
@@ -514,7 +477,6 @@ I will conclude with some gritty details of the formalism in the next section be
 \section{Details of Dynamic Predicate Logic}\label{sec:details-of-dpl}
 \subsection{Presupposition}\label{sec:presupposition}
 \subsubsection{Background}
-As commonly treated, presuppositions are felicity conditions on input contexts.\footnote{References here are variously Karttunen, esp. \citet{karttunenPresuppositionLinguisticContext1974}, as well as \citet{beaverPresuppositionAssertionDynamic2001, heimSemanticsDefiniteIndefinite1982} and citations therein among others, I have frankly lost track of who said what.} When a statement \(\phi_\psi\) with a presupposition \(\psi\) which is not satisfied by a given context \(C\) (i.e. \(C \not\models \psi\)), we want to say that that statement \(\phi_\psi\) is neither true nor false in \(C\), that \(C\) does not admit \(\phi_\psi\) for evaluation, that \(\phi_\psi\) is undefined given \(C\), etc.
 
 \begin{exe}
 	\ex {\begin{xlist}
